@@ -1,0 +1,42 @@
+{
+  "slug": "2026-11-29-portfolio",
+  "subject": "https://vtvdevcoder.github.io/",
+  "angle": "Portfolio that turns from a blank Hello World page into a 3D game; the 2D-to-3D fall trick",
+  "status": "draft",
+  "posts": [
+    {
+      "type": "carousel",
+      "files": ["01-hook.jpg", "02-hero.jpg", "03-glitch.jpg", "04-level.jpg", "05-fall.jpg", "06-trick.jpg", "07-sky.jpg", "08-run.jpg", "09-trophy.jpg", "10-cta.jpg"],
+      "caption_file": "caption.md",
+      "alt": [
+        "Text card: scroll my portfolio and it turns into a 3D game.",
+        "White page with the words Hello World in black serif type and a red square in the top right corner.",
+        "Glitched white text on black reading YOU KNOW NOTHING.",
+        "2D platform level: a blue cube character, a code block and a purple bug enemy labeled with a merge conflict marker.",
+        "The blue cube falls into a pit below the text: But along the way, I also made mistakes.",
+        "Text card explaining the trick: the scenery is 2D canvas and only the character is three.js on a transparent layer.",
+        "The cube, now 3D, floats in a starry sky under the text: With every defeat, I found a way to grow and evolve.",
+        "3D lane runner: the cube runs on a blue track collecting gems while a card says The production-only bug.",
+        "A golden trophy at the end of the track with LEVEL COMPLETE.",
+        "Text card: it takes 2 minutes, link in bio. Built with plain JavaScript, Canvas 2D and three.js."
+      ],
+      "published_at": null,
+      "media_id": null,
+      "permalink": null
+    },
+    {
+      "type": "reel",
+      "files": ["reel.mp4"],
+      "cover": "reel-cover.jpg",
+      "caption": "A queda que transforma meu portfólio 2D em 3D. Só o personagem é three.js até as paredes caírem. Link na bio.\n\n#threejs #webdev #javascript #creativecoding #gamedev",
+      "published_at": null,
+      "media_id": null,
+      "permalink": null
+    }
+  ],
+  "follow_ups": [
+    "Story: enquete 'Você chegou até o troféu?' com link para o site (fazer manualmente: link e enquete não existem na API).",
+    "Carrossel: como sincronizar animação com scroll sem biblioteca (progress de seção sticky + requestAnimationFrame), com trechos de código.",
+    "Reel: antes/depois do igloo 3D da Onigloo (imagem estática vs. blocos se montando em three.js)."
+  ]
+}

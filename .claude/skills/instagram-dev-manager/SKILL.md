@@ -1,0 +1,55 @@
+---
+name: instagram-dev-manager
+description: Create, critique and publish Instagram content (feed image, carousel, Reel, Story) for @vitorhenrique.dev from web projects, apps and code. Use when the user wants a post, carousel, Reel or Story about a project, a screenshot/recording of a site for Instagram, a caption, or follow-up post ideas.
+---
+
+# instagram-dev-manager
+
+Account: `@vitorhenrique.dev` — software/dev content. Audience: devs, recruiters, clients. Reply to the user in PT-BR; captions in the language the user asks (default PT-BR; EN if the project is in English and the user says so).
+
+Repo layout: `scripts/` (tools), `posts/YYYY-MM-DD-slug/` (one folder per post: media + `caption.md` + `post.json`). Public media URL: `https://vtvdevcoder.github.io/instagram-dev/posts/<slug>/<file>` (GitHub Pages of this repo).
+
+## Workflow (keep replies short; no narration)
+1. **Brief** — from the request get: subject (URL/project/code), format, angle. Ask once (multiple-choice) only if the subject is missing. Read `posts/*/post.json` to avoid repeating angles.
+2. **Critique gate (before producing)** — run the checklist below on the *idea*. If it fails, stop: give the technical reason in ≤2 lines and propose a stronger angle.
+3. **Capture** — `node scripts/capture.js` (mobile render by default; `--desktop` only if the desktop look is the point). Reels: `--reel name=SEL:FROM-TO` then `python3 scripts/media.py reel`.
+4. **Compose** — slide 1 = hook card (`node scripts/card.js --bg <best shot>`), middle = proof (real screenshots), last = CTA card. Convert all to JPEG: `python3 scripts/media.py jpg`.
+5. **Caption** — write `caption.md` (rules below).
+6. **Validate** — `python3 scripts/media.py check posts/<slug>/*.jpg *.mp4`; fix every FAIL. Look at each image (Read tool) at phone size and re-run the critique on the result.
+7. **Preview** — show ONLY the compact preview (template below), then wait. Never publish without an explicit "ok".
+8. **Publish on "ok"** — commit + push `posts/<slug>/`; wait until each media URL returns 200; `python3 scripts/ig.py publish ... --yes` (dry run first if anything changed). Kit mode (no API token): send the files to the user instead.
+9. **Log** — write `post.json` (`type, files, caption, published_at, media_id, permalink, follow_ups`) and commit.
+10. **Follow-ups** — 3 ideas max (1 Story, 1–2 posts), one line each.
+
+## Critique checklist (fail any → refuse and propose a fix)
+- Hook: slide 1 / first 1.5s of a Reel says something specific and surprising in ≤8 words; no generic "check out my project".
+- Mobile legibility: body text ≥ 28px at 1080 width; nothing important in the top 250px / bottom 350px of Stories/Reels (UI overlaps).
+- Contrast: text over images readable (WCAG AA-ish; darken/blur bg if not).
+- Technical value: at least one concrete detail a dev would learn or respect (stack, trick, number, before/after).
+- Proof: real screenshots/recording of the thing, not mockups only.
+- One idea per post; carousel ≤ 10 slides, each slide earns its place.
+
+## Instagram specs
+| Format | Size | Rules |
+|---|---|---|
+| Feed / carousel image | 1080×1350 (4:5) | JPEG only via API, ≤8 MB, width 320–1440, aspect 0.8–1.91; carousel 2–10 items, same aspect |
+| Story | 1080×1920 (9:16) | image JPEG or video; no stickers/links via API (do those manually) |
+| Reel | 1080×1920, H.264 + AAC, yuv420p, 30 fps | 3 s–15 min (aim 7–20 s), audio track required, `cover_url` optional |
+| Caption | ≤2200 chars | ≤30 hashtags (use 5–8), ≤20 @mentions |
+
+## Caption rules
+- Line 1 = hook (≤125 chars, shows before "more"). No emoji spam (≤3 total), no "🚀 Excited to share".
+- Body: what it is → the one technical detail → result. Short lines, blank line between blocks.
+- CTA: one action (link in bio / comment a word / save). Mention the stack, not buzzwords.
+- Hashtags: 5–8 specific (#threejs #webdev #frontend …), at the end. Mentions only of real collaborators/clients.
+- Also write `alt` text per image in `post.json`.
+
+## Preview template (the only thing shown before "ok")
+```
+Formato: carousel 4:5 · 7 slides | Reel 12s
+Arquivos: posts/<slug>/01-hook.jpg … 07-cta.jpg
+Legenda: <first line>  (+N linhas, M hashtags)
+Menções: @x
+Crítica: ✓ gancho ✓ legibilidade ✓ contraste ✓ valor técnico
+Publicar? (ok / ajustar)
+```

@@ -1,0 +1,91 @@
+from __future__ import annotations
+
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import ig
+import media
+
+
+def make_image(path: Path, size: tuple[int, int], fmt: str = "JPEG") -> Path:
+    Image.new("RGB", size, (20, 30, 60)).save(path, fmt)
+    return path
+
+
+def test_check_image_accepts_feed_jpeg(tmp_path: Path) -> None:
+    report = media.check_image(make_image(tmp_path / "a.jpg", (1080, 1350)))
+    assert report.errors == []
+
+
+def test_check_image_rejects_png_and_bad_aspect(tmp_path: Path) -> None:
+    report = media.check_image(make_image(tmp_path / "a.png", (1080, 1500), "PNG"))
+    assert any("JPEG" in e for e in report.errors)
+    assert any("aspect" in e for e in report.errors)
+
+
+def test_jpg_fits_target_size(tmp_path: Path) -> None:
+    src = make_image(tmp_path / "src.png", (900, 2000), "PNG")
+    dst = tmp_path / "out.jpg"
+    media.cmd_jpg(str(src), str(dst), "feed")
+    with Image.open(dst) as img:
+        assert img.size == (1080, 1350)
+        assert img.format == "JPEG"
+
+
+def test_reel_encode_passes_check(tmp_path: Path) -> None:
+    frames = tmp_path / "frames"
+    frames.mkdir()
+    for i in range(90):
+        Image.new("RGB", (540, 960), (i, 40, 90)).save(frames / f"{i:05d}.jpg")
+    out = tmp_path / "reel.mp4"
+    media.cmd_reel(str(frames), str(out), 30)
+    assert media.check_video(out).errors == []
+
+
+def test_plan_carousel_marks_children_and_caption_on_parent() -> None:
+    plan = ig.build_plan("carousel", ["https://x/a.jpg", "https://x/b.jpg"], "hello", None)
+    assert [p[2].get("is_carousel_item") for p in plan[:2]] == ["true", "true"]
+    assert plan[2][2]["media_type"] == "CAROUSEL" and plan[2][2]["caption"] == "hello"
+    assert plan[-1][1].endswith("media_publish")
+
+
+def test_plan_rejects_invalid_counts() -> None:
+    with pytest.raises(ig.ApiError):
+        ig.build_plan("carousel", ["https://x/a.jpg"], "", None)
+    with pytest.raises(ig.ApiError):
+        ig.build_plan("image", ["https://x/a.jpg", "https://x/b.jpg"], "", None)
+
+
+def test_story_has_no_caption_and_reel_uses_video_url() -> None:
+    story = ig.media_params("story", "https://x/s.jpg", "cap", None, child=False)
+    assert "caption" not in story and story["media_type"] == "STORIES"
+    reel = ig.media_params("reel", "https://x/r.mp4", "cap", "https://x/c.jpg", child=False)
+    assert reel["video_url"].endswith(".mp4") and reel["cover_url"].endswith(".jpg")
+
+
+def test_dry_run_sends_nothing() -> None:
+    out = subprocess.run(
+        [sys.executable, str(ROOT / "scripts/ig.py"), "publish", "--type", "image", "--media", "https://x/a.jpg"],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    assert out.startswith("DRY RUN")
+
+
+def test_reel_with_hook_passes_check(tmp_path: Path) -> None:
+    frames = tmp_path / "frames"
+    frames.mkdir()
+    for i in range(120):
+        Image.new("RGB", (540, 960), (10, 20, i)).save(frames / f"{i:05d}.jpg")
+    out = tmp_path / "reel.mp4"
+    media.cmd_reel(str(frames), str(out), 30, hook="Meu portfólio vira um jogo 3D")
+    assert (frames / "hook.png").exists()
+    assert media.check_video(out).errors == []
