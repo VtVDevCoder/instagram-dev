@@ -1,0 +1,11 @@
+{
+  "name": "instagram-dev",
+  "private": true,
+  "description": "Capture and render tools for @vitorhenrique.dev",
+  "scripts": {
+    "test": "python3 -m pytest -q tests"
+  },
+  "dependencies": {
+    "highlight.js": "^11.10.0"
+  }
+}

@@ -34,7 +34,7 @@ function html(o, width, height, bgDataUrl) {
 <style>
 *{margin:0;box-sizing:border-box}
 body{width:${width}px;height:${height}px;overflow:hidden;font-family:"Space Grotesk",sans-serif;background:${dark ? '#05070d' : '#f5f7fb'};color:${dark ? '#f1f4f9' : '#0f172a'};position:relative}
-.bg{position:absolute;inset:-40px;background:url(${bgDataUrl || ''}) center/cover;filter:blur(${bgDataUrl ? 6 : 0}px) brightness(${dark ? .35 : 1.1});opacity:${bgDataUrl ? 1 : 0}}
+.bg{position:absolute;inset:-40px;background:url(${bgDataUrl || ''}) center/cover;filter:blur(${bgDataUrl ? 10 : 0}px) brightness(${dark ? .24 : 1.1});opacity:${bgDataUrl ? 1 : 0}}
 .wrap{position:absolute;inset:0;padding:96px 88px;display:flex;flex-direction:column;justify-content:flex-end}
 .k{font:500 30px "JetBrains Mono",monospace;color:${o.accent};margin-bottom:28px}
 h1{font-size:${height > 1400 ? 112 : 96}px;line-height:1.02;letter-spacing:-.035em;font-weight:700;white-space:pre-line}

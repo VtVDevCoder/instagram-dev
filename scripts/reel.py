@@ -5,7 +5,7 @@
 
 storyboard.json:
 {
-  "url": "https://...", "out": "reel-edit.mp4", "fps": 30, "hide": "#nav,.credit",
+  "url": "https://...", "out": "reel-edit.mp4", "fps": 30, "hide": "#nav,.credit", "wait": 1200,
   "transition": 0.25,
   "beats": [
     {"name": "hook", "target": "#hero", "from": 0, "to": 0.5, "seconds": 1.6,
@@ -13,7 +13,7 @@ storyboard.json:
     {"name": "end", "card": {"title": "...", "body": "...", "kicker": "..."}, "seconds": 1.8}
   ]
 }
-A beat is either a page clip (target/from/to) or a text card (card). Text goes in the band chosen by
+A beat is either a page clip (target/from/to, optional "url" override) or a text card (card). Text goes in the band chosen by
 "position", clear of the Reels UI (top 250px, bottom 350px).
 """
 
@@ -61,18 +61,24 @@ def run(cmd: list[str]) -> None:
 
 
 def capture(board: dict[str, Any], work: Path) -> None:
-    clips = [b for b in board["beats"] if "target" in b]
-    cmd = ["node", str(ROOT / "capture.js"), "--url", board["url"], "--out", str(work), "--size", "story", "--fps", str(board["fps"])]
-    if board.get("hide"):
-        cmd += ["--hide", board["hide"]]
-    for b in clips:
-        cmd += ["--reel", f"{b['name']}={b['target']}:{b['from']}-{b['to']}:{b['seconds']}"]
-    run(cmd)
+    # One browser session per URL; a beat may override the board "url" (e.g. a sub-page).
+    by_url: dict[str, list[dict[str, Any]]] = {}
+    for b in board["beats"]:
+        if "target" in b:
+            by_url.setdefault(b.get("url", board["url"]), []).append(b)
+    for url, clips in by_url.items():
+        cmd = ["node", str(ROOT / "capture.js"), "--url", url, "--out", str(work), "--size", "story", "--fps", str(board["fps"])]
+        cmd += ["--wait", str(board.get("wait", 1200))]
+        if board.get("hide"):
+            cmd += ["--hide", board["hide"]]
+        for b in clips:
+            cmd += ["--reel", f"{b['name']}={b['target']}:{b['from']}-{b['to']}:{b['seconds']}"]
+        run(cmd)
     for b in board["beats"]:
         if "card" in b:
             card = b["card"]
             card_cmd = ["node", str(ROOT / "card.js"), "--out", str(work / f"{b['name']}.png"), "--size", "story", "--title", card["title"]]
-            for key in ("kicker", "body", "bg"):
+            for key in ("kicker", "body", "bg", "accent"):
                 if card.get(key):
                     card_cmd += [f"--{key}", str(card[key])]
             run(card_cmd)

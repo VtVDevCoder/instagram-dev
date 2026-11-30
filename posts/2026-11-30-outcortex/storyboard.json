@@ -1,0 +1,16 @@
+{
+  "url": "https://vtvdevcoder.github.io/outcortex/",
+  "out": "reel-edit.mp4",
+  "fps": 30,
+  "wait": 100,
+  "hide": ".credit,#cur,#dot",
+  "transition": 0.3,
+  "beats": [
+    {"name": "intro", "target": "#hero", "from": 0, "to": 0, "seconds": 3.0, "text": "Um logo que vira objeto 3D", "position": "bottom"},
+    {"name": "open", "target": "#hero", "from": 0, "to": 0.9, "seconds": 4.5},
+    {"name": "about", "target": "#about", "from": 0, "to": 0.8, "seconds": 3.0},
+    {"name": "services", "target": "#services", "from": 0.05, "to": 0.95, "seconds": 4.0},
+    {"name": "process", "target": "#process", "from": 0, "to": 0.7, "seconds": 2.8},
+    {"name": "end", "card": {"kicker": "vtvdevcoder.github.io/outcortex", "title": "OutCortex\\nem 3D.", "body": "three.js, WebGL e email automático. Link na bio.", "accent": "#db2777"}, "seconds": 2.6}
+  ]
+}

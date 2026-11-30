@@ -10,6 +10,8 @@
  *   "#game@0.42"   -> offsetTop + (offsetHeight - innerHeight) * 0.42
  * Reel: "#game:0.30-0.60[:SECONDS]" scrolls through that range and writes numbered JPEG frames
  * (SECONDS overrides --seconds for that clip; FROM == TO records a still moment).
+ * Reels run on a virtual clock (Playwright page.clock): every frame advances exactly 1/fps of page time,
+ * so time-based animations play at real speed no matter how slow screenshots are.
  * Rendering is mobile by default (CSS width 432px, DPR 2.5 -> 1080px wide);
  * --desktop renders at 1440px CSS width and scales down to the target size. */
 'use strict';
@@ -73,15 +75,18 @@ async function main() {
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
+  const virtualClock = opts.reels.length > 0;
+  if (virtualClock) await page.clock.install();
+  const advance = (ms) => (virtualClock ? page.clock.runFor(Math.round(ms)) : page.waitForTimeout(ms));
   await page.goto(opts.url, { waitUntil: 'load' });
   if (opts.hide) await page.addStyleTag({ content: `${opts.hide}{visibility:hidden!important}` });
-  await page.waitForTimeout(opts.wait);
+  await advance(opts.wait);
 
   for (const spec of opts.shots) {
     const [name, target] = splitNamed(spec);
     const [selector, frac] = target.split('@');
     await scrollTo(page, selector, frac === undefined ? null : Number(frac));
-    await page.waitForTimeout(opts.wait);
+    await advance(opts.wait);
     const file = path.join(opts.out, `${name}.png`);
     await page.screenshot({ path: file });
     console.log(file);
@@ -95,12 +100,12 @@ async function main() {
     fs.mkdirSync(dir, { recursive: true });
     const total = Math.max(2, Math.round((clipSeconds ? Number(clipSeconds) : opts.seconds) * opts.fps));
     await scrollTo(page, selector, from);
-    await page.waitForTimeout(opts.wait);
+    await advance(opts.wait);
     for (let i = 0; i < total; i++) {
       const t = i / (total - 1);
       const eased = t * t * (3 - 2 * t);
       await scrollTo(page, selector, from + (to - from) * eased);
-      await page.waitForTimeout(40);
+      await advance(1000 / opts.fps);
       await page.screenshot({ path: path.join(dir, `${String(i).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 90 });
     }
     console.log(`${dir} (${total} frames @ ${opts.fps}fps)`);
