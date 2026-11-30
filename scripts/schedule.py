@@ -53,7 +53,7 @@ def publish(item: dict[str, Any], really: bool) -> dict[str, Any] | None:
     cmd = [sys.executable, str(ROOT / "scripts" / "ig.py"), "publish", *media_args(item)]
     if really:
         cmd.append("--yes")
-    result = subprocess.run(cmd, capture_output=True, text=True)
+    result = subprocess.run(cmd, capture_output=True, text=True, check=False)  # failures are reported per item
     print(result.stdout.strip() or result.stderr.strip())
     if result.returncode != 0:
         return {"status": "failed", "error": result.stderr.strip()[-300:]}

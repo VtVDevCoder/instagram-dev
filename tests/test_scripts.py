@@ -111,8 +111,9 @@ def test_storyboard_beats_join_with_text(tmp_path: Path) -> None:
 
 
 def test_schedule_due_only_returns_approved_past_items() -> None:
-    import schedule
     from datetime import datetime
+
+    import schedule
 
     items = [
         {"at": "2026-12-01T12:00:00-03:00", "approved": True, "status": "scheduled"},
