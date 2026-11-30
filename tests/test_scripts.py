@@ -108,3 +108,26 @@ def test_storyboard_beats_join_with_text(tmp_path: Path) -> None:
     report = media.check_video(out)
     assert report.errors == []
     assert "3.8s" in report.info
+
+
+def test_schedule_due_only_returns_approved_past_items() -> None:
+    import schedule
+    from datetime import datetime
+
+    items = [
+        {"at": "2026-12-01T12:00:00-03:00", "approved": True, "status": "scheduled"},
+        {"at": "2026-12-01T12:00:00-03:00", "approved": False, "status": "scheduled"},
+        {"at": "2026-12-09T12:00:00-03:00", "approved": True, "status": "scheduled"},
+        {"at": "2026-11-30T12:00:00-03:00", "approved": True, "status": "published"},
+    ]
+    now = datetime.fromisoformat("2026-12-02T00:00:00-03:00")
+    assert schedule.due(items, now) == [items[0]]
+
+
+def test_schedule_media_args_use_pages_urls() -> None:
+    import schedule
+
+    args = schedule.media_args({"type": "reel", "path": "reel/2026-11-29-portfolio"})
+    assert args[:2] == ["--type", "reel"]
+    assert args[3] == "https://vtvdevcoder.github.io/instagram-dev/reel/2026-11-29-portfolio/reel.mp4"
+    assert "--caption-file" in args
