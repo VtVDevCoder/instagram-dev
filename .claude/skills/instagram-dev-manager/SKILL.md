@@ -12,7 +12,9 @@ Repo layout: `scripts/` (tools), `posts/YYYY-MM-DD-slug/` (one folder per post: 
 ## Workflow (keep replies short; no narration)
 1. **Brief** — from the request get: subject (URL/project/code), format, angle. Ask once (multiple-choice) only if the subject is missing. Read `posts/*/post.json` to avoid repeating angles.
 2. **Critique gate (before producing)** — run the checklist below on the *idea*. If it fails, stop: give the technical reason in ≤2 lines and propose a stronger angle.
-3. **Capture** — `node scripts/capture.js` (mobile render by default; `--desktop` only if the desktop look is the point). Reels: `--reel name=SEL:FROM-TO` then `python3 scripts/media.py reel`.
+3. **Capture** — stills: `node scripts/capture.js` (mobile render by default; `--desktop` only if the desktop look is the point; `--hide` site chrome like nav/credit buttons).
+   Reels are never a raw scroll: first scan the page (capture a contact sheet of the whole scroll), rank the strongest moments, then write `posts/<slug>/storyboard.json` and run `python3 scripts/reel.py posts/<slug>/storyboard.json`.
+   Storyboard rules: 12–20 s total; beat 1 (≤1.8 s) = the most surprising contrast + hook text; cuts every 1.5–2.5 s; the money shot gets the longest beat (4–6 s) and no overlay if the page already has text; on-screen text ≤7 words per beat (most watch muted); last beat = link card that loops visually into beat 1. Trending audio can't be attached via API → when reach matters, recommend posting the Reel from the app with a trending sound.
 4. **Compose** — slide 1 = hook card (`node scripts/card.js --bg <best shot>`), middle = proof (real screenshots), last = CTA card. Convert all to JPEG: `python3 scripts/media.py jpg`.
 5. **Caption** — write `caption.md` (rules below).
 6. **Validate** — `python3 scripts/media.py check posts/<slug>/*.jpg *.mp4`; fix every FAIL. Look at each image (Read tool) at phone size and re-run the critique on the result.

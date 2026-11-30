@@ -1,0 +1,15 @@
+{
+  "url": "https://vtvdevcoder.github.io/",
+  "out": "reel-edit.mp4",
+  "fps": 30,
+  "hide": "#nav,#bar,#hud,.credit,#toast,#quest",
+  "transition": 0.2,
+  "beats": [
+    {"name": "hook", "target": "#hero", "from": 0, "to": 0.62, "seconds": 1.8, "text": "Meu portfólio começa assim", "position": "bottom"},
+    {"name": "critic", "target": "#glitch", "from": 0.3, "to": 0.62, "seconds": 1.9, "text": "até um dev sênior me dizer:", "position": "top"},
+    {"name": "game", "target": "#game", "from": 0.1, "to": 0.24, "seconds": 2.0, "text": "então virei minha trajetória num jogo", "position": "middle"},
+    {"name": "fall", "target": "#game", "from": 0.345, "to": 0.585, "seconds": 5.0},
+    {"name": "win", "target": "#game", "from": 0.86, "to": 0.99, "seconds": 2.4},
+    {"name": "end", "card": {"kicker": "vtvdevcoder.github.io", "title": "Do Hello World\\nao jogo 3D.", "body": "Link na bio. Leva 2 minutos."}, "seconds": 2.0}
+  ]
+}

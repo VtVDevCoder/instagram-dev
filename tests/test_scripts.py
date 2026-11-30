@@ -89,3 +89,22 @@ def test_reel_with_hook_passes_check(tmp_path: Path) -> None:
     media.cmd_reel(str(frames), str(out), 30, hook="Meu portfólio vira um jogo 3D")
     assert (frames / "hook.png").exists()
     assert media.check_video(out).errors == []
+
+
+def test_storyboard_beats_join_with_text(tmp_path: Path) -> None:
+    import reel
+
+    for name, color in (("a", (200, 30, 30)), ("b", (30, 30, 200))):
+        frames = tmp_path / f"{name}-frames"
+        frames.mkdir()
+        for i in range(60):
+            Image.new("RGB", (432, 768), color).save(frames / f"{i:05d}.jpg")
+    beats = [
+        reel.render_beat({"name": "a", "target": "#x", "seconds": 2.0, "text": "Hook text", "position": "top"}, tmp_path, 30),
+        reel.render_beat({"name": "b", "target": "#x", "seconds": 2.0}, tmp_path, 30),
+    ]
+    out = tmp_path / "edit.mp4"
+    reel.join(beats, [2.0, 2.0], 0.2, out)
+    report = media.check_video(out)
+    assert report.errors == []
+    assert "3.8s" in report.info

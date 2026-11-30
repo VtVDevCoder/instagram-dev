@@ -8,7 +8,8 @@
  * TARGET is a CSS selector, optionally with @fraction for sticky/scroll sections:
  *   "#hero"        -> scroll to the element's top
  *   "#game@0.42"   -> offsetTop + (offsetHeight - innerHeight) * 0.42
- * Reel: "#game:0.30-0.60" scrolls through that range and writes numbered JPEG frames.
+ * Reel: "#game:0.30-0.60[:SECONDS]" scrolls through that range and writes numbered JPEG frames
+ * (SECONDS overrides --seconds for that clip; FROM == TO records a still moment).
  * Rendering is mobile by default (CSS width 432px, DPR 2.5 -> 1080px wide);
  * --desktop renders at 1440px CSS width and scales down to the target size. */
 'use strict';
@@ -88,11 +89,11 @@ async function main() {
 
   for (const spec of opts.reels) {
     const [name, target] = splitNamed(spec);
-    const [selector, range] = target.split(':');
+    const [selector, range, clipSeconds] = target.split(':');
     const [from, to] = range.split('-').map(Number);
     const dir = path.join(opts.out, `${name}-frames`);
     fs.mkdirSync(dir, { recursive: true });
-    const total = Math.round(opts.seconds * opts.fps);
+    const total = Math.max(2, Math.round((clipSeconds ? Number(clipSeconds) : opts.seconds) * opts.fps));
     await scrollTo(page, selector, from);
     await page.waitForTimeout(opts.wait);
     for (let i = 0; i < total; i++) {
