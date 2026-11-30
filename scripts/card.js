@@ -35,11 +35,11 @@ function html(o, width, height, bgDataUrl) {
 *{margin:0;box-sizing:border-box}
 body{width:${width}px;height:${height}px;overflow:hidden;font-family:"Space Grotesk",sans-serif;background:${dark ? '#05070d' : '#f5f7fb'};color:${dark ? '#f1f4f9' : '#0f172a'};position:relative}
 .bg{position:absolute;inset:-40px;background:url(${bgDataUrl || ''}) center/cover;filter:blur(${bgDataUrl ? 10 : 0}px) brightness(${dark ? .24 : 1.1});opacity:${bgDataUrl ? 1 : 0}}
-.wrap{position:absolute;inset:0;padding:96px 88px;display:flex;flex-direction:column;justify-content:flex-end}
+.wrap{position:absolute;inset:0;padding:96px 88px ${height > 1400 ? 420 : 96}px;display:flex;flex-direction:column;justify-content:flex-end}
 .k{font:500 30px "JetBrains Mono",monospace;color:${o.accent};margin-bottom:28px}
 h1{font-size:${height > 1400 ? 112 : 96}px;line-height:1.02;letter-spacing:-.035em;font-weight:700;white-space:pre-line}
 p{font-size:38px;line-height:1.4;margin-top:32px;color:${dark ? '#c3cad8' : '#334155'};max-width:880px}
-.bar{position:absolute;left:88px;top:96px;width:64px;height:64px;background:${o.accent}}
+.bar{position:absolute;left:88px;top:${height > 1400 ? 300 : 96}px;width:64px;height:64px;background:${o.accent}}
 </style></head><body><div class="bg"></div><div class="bar"></div><div class="wrap">
 ${o.kicker ? `<div class="k">${esc(o.kicker)}</div>` : ''}<h1>${esc(o.title).replace(/\\n/g, '\n')}</h1>${o.body ? `<p>${esc(o.body)}</p>` : ''}
 </div></body></html>`;

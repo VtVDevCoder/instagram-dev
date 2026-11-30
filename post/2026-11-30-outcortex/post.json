@@ -1,0 +1,40 @@
+{
+  "slug": "2026-11-30-outcortex",
+  "subject": "https://vtvdevcoder.github.io/outcortex/",
+  "angle": "Brand mark modeled in three.js that opens with scroll, plus real email from a static site",
+  "type": "carousel",
+  "status": "draft",
+  "files": [
+    "01-hook.jpg",
+    "02-logo.jpg",
+    "03-hero.jpg",
+    "04-code-aperture.jpg",
+    "05-about.jpg",
+    "06-services.jpg",
+    "07-process.jpg",
+    "08-code-email.jpg",
+    "09-contact.jpg",
+    "10-cta.jpg"
+  ],
+  "caption_file": "caption.md",
+  "alt": [
+    "Text card: this site's logo is a real 3D object.",
+    "The OutCortex aperture logo in 3D, alone in the middle of a dark screen.",
+    "OutCortex hero: We build custom websites and apps, with the 3D logo above.",
+    "Code card: six extruded blades build the logo and the scroll opens them.",
+    "About text lighting up word by word, with tailored solutions highlighted in pink.",
+    "Services in a horizontal scroll gallery: the mobile apps card.",
+    "Process timeline drawing itself: iteration and adjustments step.",
+    "Code card: sending a real email from a static site with EmailJS.",
+    "Contact form: Let's talk, with name, email and phone fields.",
+    "Text card: send a message and get a real email back."
+  ],
+  "published_at": null,
+  "media_id": null,
+  "permalink": null,
+  "follow_ups": [
+    "Story: screen recording of the confirmation email arriving on my phone (manual).",
+    "Reel: the logo as geometry in code vs. an image file.",
+    "Carousel: 3 ways to send email from a static site and when to use each."
+  ]
+}

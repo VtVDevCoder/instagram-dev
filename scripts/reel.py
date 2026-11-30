@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build an edited Reel from a storyboard: capture each beat, add its on-screen text, cut them together.
 
-  python3 scripts/reel.py posts/<slug>/storyboard.json [--skip-capture]
+  python3 scripts/reel.py reel/<slug>/storyboard.json [--skip-capture]
 
 storyboard.json:
 {
@@ -74,6 +74,9 @@ def capture(board: dict[str, Any], work: Path) -> None:
         for b in clips:
             cmd += ["--reel", f"{b['name']}={b['target']}:{b['from']}-{b['to']}:{b['seconds']}"]
         run(cmd)
+
+
+def render_cards(board: dict[str, Any], work: Path) -> None:
     for b in board["beats"]:
         if "card" in b:
             card = b["card"]
@@ -131,7 +134,9 @@ def join(beats: list[Path], durations: list[float], transition: float, dst: Path
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("storyboard")
-    parser.add_argument("--skip-capture", action="store_true", help="reuse frames from a previous run")
+    parser.add_argument(
+        "--skip-capture", action="store_true", help="reuse page frames from a previous run (text and cards are re-rendered)"
+    )
     args = parser.parse_args()
     board_path = Path(args.storyboard)
     board: dict[str, Any] = json.loads(board_path.read_text(encoding="utf-8"))
@@ -141,6 +146,7 @@ def main() -> int:
         shutil.rmtree(work, ignore_errors=True)
         work.mkdir(parents=True)
         capture(board, work)
+    render_cards(board, work)
     beats = [render_beat(b, work, board["fps"]) for b in board["beats"]]
     out = board_path.parent / board.get("out", "reel-edit.mp4")
     join(beats, [float(b["seconds"]) for b in board["beats"]], float(board.get("transition", 0.25)), out)

@@ -1,0 +1,59 @@
+{
+  "url": "https://vtvdevcoder.github.io/",
+  "out": "reel.mp4",
+  "fps": 30,
+  "hide": "#nav,#bar,#hud,.credit,#toast,#quest",
+  "transition": 0.3,
+  "beats": [
+    {
+      "name": "hook",
+      "target": "#hero",
+      "from": 0,
+      "to": 0.62,
+      "seconds": 2.6,
+      "text": "My portfolio starts like this",
+      "position": "bottom"
+    },
+    {
+      "name": "critic",
+      "target": "#glitch",
+      "from": 0.3,
+      "to": 0.62,
+      "seconds": 2.8,
+      "text": "until a senior dev told me:",
+      "position": "top"
+    },
+    {
+      "name": "game",
+      "target": "#game",
+      "from": 0.1,
+      "to": 0.24,
+      "seconds": 3.0,
+      "text": "so I turned my journey into a game",
+      "position": "middle"
+    },
+    {
+      "name": "fall",
+      "target": "#game",
+      "from": 0.345,
+      "to": 0.585,
+      "seconds": 7.0
+    },
+    {
+      "name": "win",
+      "target": "#game",
+      "from": 0.86,
+      "to": 0.99,
+      "seconds": 3.4
+    },
+    {
+      "name": "end",
+      "card": {
+        "kicker": "vtvdevcoder.github.io",
+        "title": "From Hello World\\nto a 3D game.",
+        "body": "Link in bio. Takes 2 minutes."
+      },
+      "seconds": 2.6
+    }
+  ]
+}

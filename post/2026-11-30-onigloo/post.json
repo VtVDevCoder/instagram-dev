@@ -1,0 +1,40 @@
+{
+  "slug": "2026-11-30-onigloo",
+  "subject": "https://vtvdevcoder.github.io/onigloo/",
+  "angle": "Static landing page rebuilt with a 3D igloo assembled block by block",
+  "type": "carousel",
+  "status": "draft",
+  "files": [
+    "01-hook.jpg",
+    "02-hero.jpg",
+    "03-finale.jpg",
+    "04-code.jpg",
+    "05-experts.jpg",
+    "06-tiles.jpg",
+    "07-steps.jpg",
+    "08-area.jpg",
+    "09-signup.jpg",
+    "10-cta.jpg"
+  ],
+  "caption_file": "caption.md",
+  "alt": [
+    "Text card: I took a static landing page and made a 3D igloo.",
+    "Onigloo hero on a phone: Connect, share, grow, with sign-up buttons and the official video.",
+    "A white 3D igloo with a green logo floating in its door, in front of a crowd at an event.",
+    "Code card: the dome blocks next to the door follow the tunnel curve, so no blocks are missing.",
+    "Expert areas menu that scrolls sideways; the immigration and citizenship card is highlighted.",
+    "Purple and green photo tiles: learn from experts, develop your skills, build your portfolio.",
+    "Photo grid of mentors and events beside the step-by-step instructor journey.",
+    "Technology and development area page with join and log in buttons.",
+    "Waitlist sign-up page with learner and instructor options.",
+    "Text card: everything works, even the login."
+  ],
+  "published_at": null,
+  "media_id": null,
+  "permalink": null,
+  "follow_ups": [
+    "Story: short clip clicking the igloo (the ripple) with a question sticker 'Which site would you rebuild in 3D?' (manual).",
+    "Carousel: building the curved igloo blocks (sphere slices with BufferGeometry), with 3 code snippets.",
+    "Post: demo auth with localStorage and what changes once a real API comes in."
+  ]
+}
