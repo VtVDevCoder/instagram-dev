@@ -3,7 +3,7 @@
   "subject": "https://vtvdevcoder.github.io/",
   "angle": "Portfolio redesign where every design rule is an automated check with a must-fail control",
   "type": "carousel",
-  "status": "draft",
+  "status": "manual",
   "files": [
     "01-hook.jpg",
     "02-light.jpg",

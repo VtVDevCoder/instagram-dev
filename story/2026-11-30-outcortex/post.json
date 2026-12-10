@@ -1,14 +1,14 @@
 {
   "slug": "2026-11-30-outcortex",
   "type": "story",
-  "status": "draft",
+  "status": "manual",
   "files": [
     "story.jpg"
   ],
   "manual_stickers": [
-    "Link sticker: https://vtvdevcoder.github.io/outcortex/",
-    "Emoji slider: 'How cool is a 3D logo?'",
-    "Mention sticker: share the new carousel to the Story"
+    "Share today's OutCortex Reel to this Story (tap the paper plane on the Reel, Add to story)",
+    "Link sticker: https://vtvdevcoder.github.io/outcortex/ with the text 'Tap the logo'",
+    "Emoji slider: 'How cool is a 3D logo?'"
   ],
   "published_at": null,
   "media_id": null
