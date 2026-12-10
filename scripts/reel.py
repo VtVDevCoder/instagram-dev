@@ -6,7 +6,7 @@
 storyboard.json:
 {
   "url": "https://...", "out": "reel-edit.mp4", "fps": 30, "hide": "#nav,.credit", "wait": 1200,
-  "transition": 0.25,
+  "transition": 0.25, "seed": "<slug, picks the soundtrack key>", "bpm": 112,
   "beats": [
     {"name": "hook", "target": "#hero", "from": 0, "to": 0.5, "seconds": 1.6,
      "text": "Meu portfólio começa assim", "position": "top|middle|bottom", "zoom": false},
@@ -29,6 +29,7 @@ from typing import Any
 
 from media import HOOK_FONT
 from PIL import Image, ImageDraw, ImageFont
+from soundtrack import loudnorm_args, write_wav
 
 ROOT = Path(__file__).resolve().parent
 BANDS = {"top": 300, "middle": 760, "bottom": 1240}
@@ -110,7 +111,7 @@ def render_beat(beat: dict[str, Any], work: Path, fps: int) -> Path:
     return dst
 
 
-def join(beats: list[Path], durations: list[float], transition: float, dst: Path) -> None:
+def join(beats: list[Path], durations: list[float], transition: float, dst: Path, seed: str = "", bpm: float = 112) -> None:
     inputs: list[str] = []
     for path in beats:
         inputs += ["-i", str(path)]
@@ -125,10 +126,13 @@ def join(beats: list[Path], durations: list[float], transition: float, dst: Path
             prev = out
         graph = ";".join(parts)
     total = sum(durations) - transition * (len(beats) - 1)
-    audio = ["-f", "lavfi", "-t", f"{total:.3f}", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000"]
+    track = dst.with_suffix(".soundtrack.wav")
+    write_wav(track, total, seed, bpm)
+    audio = ["-i", str(track)]
     run(["ffmpeg", "-y", "-loglevel", "error", *inputs, *audio, "-filter_complex", graph, "-map", "[v]", "-map", f"{len(beats)}:a",
          "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-profile:v", "high", "-pix_fmt", "yuv420p",
-         "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", str(dst)])  # fmt: skip
+         *loudnorm_args(), "-shortest", "-movflags", "+faststart", str(dst)])  # fmt: skip
+    track.unlink()
 
 
 def main() -> int:
@@ -149,7 +153,9 @@ def main() -> int:
     render_cards(board, work)
     beats = [render_beat(b, work, board["fps"]) for b in board["beats"]]
     out = board_path.parent / board.get("out", "reel-edit.mp4")
-    join(beats, [float(b["seconds"]) for b in board["beats"]], float(board.get("transition", 0.25)), out)
+    seconds = [float(b["seconds"]) for b in board["beats"]]
+    seed = str(board.get("seed", board_path.parent.name))
+    join(beats, seconds, float(board.get("transition", 0.25)), out, seed, float(board.get("bpm", 112)))
     print(out)
     return 0
 
