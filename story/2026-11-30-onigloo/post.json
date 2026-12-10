@@ -1,7 +1,7 @@
 {
   "slug": "2026-11-30-onigloo",
   "type": "story",
-  "status": "draft",
+  "status": "published",
   "files": [
     "story.jpg"
   ],
@@ -10,6 +10,19 @@
     "Question sticker: 'Which site would you rebuild in 3D?'",
     "Mention sticker: share the new carousel to the Story"
   ],
-  "published_at": null,
-  "media_id": null
+  "published_at": "2026-12-06T13:39:00-03:00",
+  "media_id": "18148386238606047",
+  "permalink": "https://www.instagram.com/stories/aegon.dev/4046288376935441266",
+  "metrics": {
+    "views": 42,
+    "reach": 31,
+    "likes": 0,
+    "shares": 0,
+    "profile_visits": 1,
+    "replies": 0,
+    "link_taps": 0,
+    "navigation": 36,
+    "source": "Insights export 2026-11-10..2026-12-09",
+    "note": "matched by date only (scheduled 12-05, posted 12-06)"
+  }
 }
