@@ -3,7 +3,7 @@
   "subject": "https://vtvdevcoder.github.io/",
   "angle": "Portfolio that turns from a blank Hello World page into a 3D game; the 2D-to-3D fall trick",
   "type": "carousel",
-  "status": "draft",
+  "status": "published",
   "files": [
     "01-hook.jpg",
     "02-hero.jpg",
@@ -29,12 +29,22 @@
     "A golden trophy at the end of the track with LEVEL COMPLETE.",
     "Text card: it takes 2 minutes, link in bio. Built with plain JavaScript, Canvas 2D and three.js."
   ],
-  "published_at": null,
-  "media_id": null,
-  "permalink": null,
+  "published_at": "2026-12-03T12:00:00-03:00",
+  "media_id": "18250612789315838",
+  "permalink": "https://www.instagram.com/p/DgfZtO8DZbA/",
   "follow_ups": [
     "Story: poll 'Did you make it to the trophy?' with a link sticker to the site (manual: polls and links are not in the API).",
     "Carousel: syncing animation to scroll without a library (sticky section progress + requestAnimationFrame), with code.",
     "Reel: before/after of the Onigloo igloo (static image vs. blocks assembling in three.js)."
-  ]
+  ],
+  "metrics": {
+    "views": 52,
+    "reach": 17,
+    "likes": 1,
+    "shares": 0,
+    "follows": 0,
+    "comments": 0,
+    "saves": 0,
+    "source": "Insights export 2026-11-10..2026-12-09"
+  }
 }

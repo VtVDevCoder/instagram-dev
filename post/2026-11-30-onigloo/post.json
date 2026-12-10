@@ -3,7 +3,7 @@
   "subject": "https://vtvdevcoder.github.io/onigloo/",
   "angle": "Static landing page rebuilt with a 3D igloo assembled block by block",
   "type": "carousel",
-  "status": "draft",
+  "status": "published",
   "files": [
     "01-hook.jpg",
     "02-hero.jpg",
@@ -29,12 +29,22 @@
     "Waitlist sign-up page with learner and instructor options.",
     "Text card: everything works, even the login."
   ],
-  "published_at": null,
-  "media_id": null,
-  "permalink": null,
+  "published_at": "2026-12-07T18:54:00-03:00",
+  "media_id": "17979924579173244",
+  "permalink": "https://www.instagram.com/p/DgqcQRokpql/",
   "follow_ups": [
     "Story: short clip clicking the igloo (the ripple) with a question sticker 'Which site would you rebuild in 3D?' (manual).",
     "Carousel: building the curved igloo blocks (sphere slices with BufferGeometry), with 3 code snippets.",
     "Post: demo auth with localStorage and what changes once a real API comes in."
-  ]
+  ],
+  "metrics": {
+    "views": 37,
+    "reach": 14,
+    "likes": 0,
+    "shares": 0,
+    "follows": 0,
+    "comments": 0,
+    "saves": 0,
+    "source": "Insights export 2026-11-10..2026-12-09"
+  }
 }

@@ -6,7 +6,7 @@
   python3 scripts/schedule.py publish-due [--now ISO] [--yes]   # publish them (dry run without --yes)
 
 schedule.json items: {"at": ISO-8601 with offset, "type": "carousel|reel|story|image", "path": "reel/<slug>",
-                      "approved": bool, "status": "scheduled|published|failed", "media_id": str|null}
+                      "approved": bool, "status": "scheduled|published|failed|manual|on_hold", "media_id": str|null}
 Only items with "approved": true are ever published; approval comes from the human "ok" on the preview.
 A scheduled task runs `publish-due --yes` periodically; Instagram's API has no native scheduling.
 """

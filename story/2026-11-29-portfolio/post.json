@@ -1,7 +1,7 @@
 {
   "slug": "2026-11-29-portfolio",
   "type": "story",
-  "status": "draft",
+  "status": "published",
   "files": [
     "story.jpg"
   ],
@@ -10,6 +10,18 @@
     "Poll sticker: 'Did you reach the trophy?' Yes / Not yet",
     "Mention sticker: share the new carousel to the Story"
   ],
-  "published_at": null,
-  "media_id": null
+  "published_at": "2026-12-01T18:30:00-03:00",
+  "media_id": "17913424881395477",
+  "permalink": "https://www.instagram.com/stories/aegon.dev/4042810662971565830",
+  "metrics": {
+    "views": 36,
+    "reach": 22,
+    "likes": 0,
+    "shares": 0,
+    "profile_visits": 2,
+    "replies": 0,
+    "link_taps": 0,
+    "navigation": 28,
+    "source": "Insights export 2026-11-10..2026-12-09"
+  }
 }
