@@ -3,7 +3,7 @@
  *
  *   node scripts/capture.js --url URL --out DIR [--size feed|story|square]
  *        [--shot name=TARGET ...] [--reel name=TARGET:FROM-TO --seconds 12 --fps 30]
- *        [--wait 1500] [--desktop] [--hide "#nav,.credit"]
+ *        [--wait 1500] [--desktop] [--hide "#nav,.credit"] [--scheme light|dark]
  *
  * TARGET is a CSS selector, optionally with @fraction for sticky/scroll sections:
  *   "#hero"        -> scroll to the element's top
@@ -32,6 +32,7 @@ function parseArgs(argv) {
       case '--shot': opts.shots.push(value); i++; break;
       case '--reel': opts.reels.push(value); i++; break;
       case '--wait': opts.wait = Number(value); i++; break;
+      case '--scheme': opts.scheme = value; i++; break;
       case '--seconds': opts.seconds = Number(value); i++; break;
       case '--fps': opts.fps = Number(value); i++; break;
       case '--desktop': opts.desktop = true; break;
@@ -71,7 +72,7 @@ async function main() {
   fs.mkdirSync(opts.out, { recursive: true });
 
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const context = await browser.newContext({ viewport, deviceScaleFactor: scale, isMobile: !opts.desktop, hasTouch: !opts.desktop });
+  const context = await browser.newContext({ viewport, deviceScaleFactor: scale, isMobile: !opts.desktop, hasTouch: !opts.desktop, ...(opts.scheme ? { colorScheme: opts.scheme } : {}) });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
