@@ -1,7 +1,7 @@
 {
   "name": "instagram-dev",
   "private": true,
-  "description": "Capture and render tools for @vitorhenrique.dev",
+  "description": "Capture and render tools for @aegon.dev",
   "scripts": {
     "test": "python3 -m pytest -q tests"
   },
