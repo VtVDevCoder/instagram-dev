@@ -18,6 +18,7 @@ Quiet hours: on, 20:00–08:00 America/Sao_Paulo.
 | 7 | Copy `docs/for-projects.md` block into other projects' `CLAUDE.md` | owner: which projects | — |
 | 8 | Old handle `vitorhenrique` | — | done 2026-12-10 (`package.json`, `docs/meta-setup.md`) |
 | 9 | Graph API auto-publishing | owner: "ok" per piece | token works; develop merged into main 2026-12-11 (PR #1), Pages serves the new media |
+| 11 | Portfolio news (2026-12-11): `/shop/` (Sal & Linho store, orders by WhatsApp), smart menu and booking in progress, old index moved to `/story/` | owner: language + shop facts | Reel 2026-12-13 = shop; menu/booking posted only once shipped |
 | 10 | Next ideas (theme poll Story; failing-test carousel; theme/language Reel) | — | after the metrics cycle |
 
 ## Critique: carousel `post/2026-11-30-outcortex` (2026-12-10)

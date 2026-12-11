@@ -20,6 +20,9 @@ Funnel in 30 days: 5 profile visits, 2 link taps, 0 follows, 0 DMs.
 5. **Carousels waste slide 2.** Instagram shows slide 2 again to people who did not swipe; ours is a plain screenshot or a near copy of slide 1. 10 slides is long for a cold audience.
 6. **The sale cannot be measured.** "Link in bio" leads to the portfolio, but nothing counts visits from Instagram or contact clicks.
 
+7. **Wrong language for the audience.** Followers (API, 2026-12-11): 146 of 172 in Brazil, 108 in Greater Florianópolis (São José 77). Every caption and on-screen text is in English.
+8. **Sales tracking already exists.** The portfolio loads `/assets/analytics.js` (no cookies) and reads `?src=`: the bio link should be `https://vtvdevcoder.github.io/?src=instagram`.
+
 ## Targets (by 2027-01-10, per piece unless stated)
 "Viral" is an outcome of shares, not a target. The lever is the share/save rate.
 | Metric | Baseline | Target |
