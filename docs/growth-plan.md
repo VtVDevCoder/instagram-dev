@@ -1,6 +1,6 @@
 # Growth plan: retention, reach and sales
 
-Status: proposal (2026-12-10), waiting for the owner's approval of the decisions at the end.
+Status: approved 2026-12-11. Claude owns retention: plan, measurement, format decisions and critique. The owner keeps the final "ok" on every publish.
 Source: Insights export 2026-11-10..2026-12-09 (4 feed pieces, 3 Stories) + in-app screenshots.
 
 ## Diagnosis (data, not impression)
@@ -59,10 +59,10 @@ Funnel in 30 days: 5 profile visits, 2 link taps, 0 follows, 0 DMs.
 - A ready reply for the "SITE" keyword DM (offer, price range or call link).
 
 ## Measurement (reports a breach by itself)
-- `scripts/insights.py import <csv>`: writes each row into the matching `post.json` `metrics` (by permalink).
+- `scripts/insights.py pull`: Graph API → each published piece's `post.json` `metrics` (Stories only while live, ≤24 h).
 - `scripts/insights.py report`: prints ratios per piece and `FAIL` for any below target; exits non-zero. A format/angle with two `FAIL`s in a row is dropped (existing rule).
-- Negative control: a test fixture with a 0 % save rate must make `report` fail.
-- Average watch time is not in the CSV: the owner sends the Insights screenshot 48 h after each Reel.
+- Negative control: `tests/test_insights.py` — a Reel good on every target except 0 saves/shares must fail.
+- Average watch time comes from the API (`ig_reels_avg_watch_time`). Completion rate and the retention curve are in-app only.
 
 ## Next pieces (one variable each)
 | Date | Piece | Tests |

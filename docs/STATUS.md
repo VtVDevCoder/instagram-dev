@@ -8,13 +8,13 @@ Quiet hours: on, 20:00–08:00 America/Sao_Paulo.
 ## Pending
 | # | Item | Waits on | Next step |
 |---|---|---|---|
-| 1 | Reel `reel/2026-11-30-outcortex`, posted by hand 2026-12-10 ~12:30 | owner: permalink (posted) | fill `published_at`/`permalink`; Insights on 2026-12-12 → `metrics` |
+| 1 | Reel `reel/2026-11-30-outcortex` | — | published 2026-12-10 13:30; ids and metrics via API (reach 76, avg watch 2.7 s of 18.4 s = 15 %) |
 | 2 | Story `story/2026-11-30-outcortex`, 2026-12-10 18:30, manual | owner: post it | before posting, open the link sticker URL and check the 3D logo is still at `/` (`/outcortex/story/` returned 404 on 2026-12-10) |
 | 3 | Carousel `post/2026-12-10-portfolio-redesign`, approved for 2026-12-11 12:00, manual | owner: post it | permalink; Insights 2026-12-13; compare with the 2026-12-10 Reel |
 | 4 | Carousel `post/2026-11-30-outcortex` (on_hold) | 2026-12-12 Insights | rebuild per `docs/growth-plan.md`; earliest 2026-12-15 |
 | 5 | Reconcile `schedule.json` 2026-11-29 → 2026-12-08 | — | done 2026-12-10 from the CSVs (Onigloo Story matched by date only; an extra Story 2026-12-01 19:54 is not in the repo) |
 | 6 | Insights CSVs | — | read 2026-12-10: 4 feed pieces + 3 Stories (the "31 rows" were multi-line captions). Conclusions in `docs/growth-plan.md` |
-| 6b | Retention/reach/sales plan | owner: approve decisions | `docs/growth-plan.md` |
+| 6b | Retention/reach/sales plan | — | approved 2026-12-11; Claude owns retention; `scripts/insights.py` pull/report |
 | 7 | Copy `docs/for-projects.md` block into other projects' `CLAUDE.md` | owner: which projects | — |
 | 8 | Old handle `vitorhenrique` | — | done 2026-12-10 (`package.json`, `docs/meta-setup.md`) |
 | 9 | Graph API auto-publishing | owner: "ok" per piece | token works; develop merged into main 2026-12-11 (PR #1), Pages serves the new media |
