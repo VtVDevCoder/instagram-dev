@@ -1,8 +1,8 @@
 # Status
 
-Last update: 2026-12-10 12:50 (America/Sao_Paulo)
+Last update: 2026-12-11 11:30 (America/Sao_Paulo)
 
-Phase: operating in kit mode (no Meta token; the owner posts by hand).
+Phase: API token working (cloud environment `instagram-dev`, secret for graph.facebook.com). Auto-publishing needs develop in main (GitHub Pages URLs).
 Quiet hours: on, 20:00–08:00 America/Sao_Paulo.
 
 ## Pending
@@ -17,7 +17,7 @@ Quiet hours: on, 20:00–08:00 America/Sao_Paulo.
 | 6b | Retention/reach/sales plan | owner: approve decisions | `docs/growth-plan.md` |
 | 7 | Copy `docs/for-projects.md` block into other projects' `CLAUDE.md` | owner: which projects | — |
 | 8 | Old handle `vitorhenrique` | — | done 2026-12-10 (`package.json`, `docs/meta-setup.md`) |
-| 9 | Graph API auto-publishing | token via request_credential + develop in main | later |
+| 9 | Graph API auto-publishing | PR develop→main | token works since 2026-12-11 (`ig.py whoami` → aegon.dev, 172 followers) |
 | 10 | Next ideas (theme poll Story; failing-test carousel; theme/language Reel) | — | after the metrics cycle |
 
 ## Critique: carousel `post/2026-11-30-outcortex` (2026-12-10)
@@ -29,4 +29,5 @@ Quiet hours: on, 20:00–08:00 America/Sao_Paulo.
 
 ## Decisions
 - 2026-12-10: quiet hours on (20:00–08:00).
+- 2026-12-11: API path = Instagram API with Facebook Login + System User token (never expires); see `docs/meta-setup.md`.
 - 2026-12-10: OutCortex carousel not posted as drafted (repeats the Reel's hook, 10 slides, weak CTA); rebuilt per growth plan. Decided by Claude at the owner's request.
