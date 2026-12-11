@@ -1,7 +1,7 @@
 {
   "slug": "2026-11-30-outcortex",
   "type": "story",
-  "status": "manual",
+  "status": "discarded",
   "files": [
     "story.jpg"
   ],
@@ -11,5 +11,6 @@
     "Emoji slider: 'How cool is a 3D logo?'"
   ],
   "published_at": null,
-  "media_id": null
+  "media_id": null,
+  "note": "Not posted on 2026-12-10; dropped on 2026-12-11 (the Reel was a day old). The carousel Story with a poll replaces it."
 }
