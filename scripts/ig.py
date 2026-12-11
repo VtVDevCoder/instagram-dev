@@ -9,10 +9,11 @@ Without --yes, `publish` is a dry run: it prints the exact requests and sends no
 Media must be public HTTPS URLs (this repo's GitHub Pages).
 
 Auth: the token is never stored in this repo. Either
-  - save it as a network secret for graph.instagram.com in the cloud environment
+  - save it as a network secret for graph.facebook.com in the cloud environment
     (the proxy injects the Authorization header), or
   - export IG_ACCESS_TOKEN in the shell for local runs.
-Env: IG_API_BASE (default https://graph.instagram.com/v22.0), IG_USER_ID (default "me").
+Env: IG_API_BASE (default https://graph.facebook.com/v22.0, Instagram API with Facebook Login),
+     IG_USER_ID (default 17841454991636098, the @aegon.dev Instagram account).
 """
 
 from __future__ import annotations
@@ -28,8 +29,8 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-API_BASE = os.environ.get("IG_API_BASE", "https://graph.instagram.com/v22.0").rstrip("/")
-USER_ID = os.environ.get("IG_USER_ID", "me")
+API_BASE = os.environ.get("IG_API_BASE", "https://graph.facebook.com/v22.0").rstrip("/")
+USER_ID = os.environ.get("IG_USER_ID", "17841454991636098")
 TOKEN = os.environ.get("IG_ACCESS_TOKEN", "")
 POLL_INTERVAL_S = 5
 POLL_TIMEOUT_S = 600
@@ -139,7 +140,7 @@ def main() -> int:
     args = parser.parse_args()
     try:
         if args.cmd == "whoami":
-            me = request("GET", "me", {"fields": "user_id,username,account_type,media_count"})
+            me = request("GET", USER_ID, {"fields": "id,username,followers_count,media_count"})
             print(json.dumps(me, indent=2))
             return 0
         caption = Path(args.caption_file).read_text(encoding="utf-8").strip() if args.caption_file else ""
