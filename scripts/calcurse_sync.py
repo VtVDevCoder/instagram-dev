@@ -102,6 +102,7 @@ def main() -> int:
     existing = apts.read_text(encoding="utf-8").splitlines()
     merged = merge(existing, new)
     if merged == existing:
+        print(f"already in sync: {len(new)} Instagram items in {apts}")
         return 0
     shutil.copy2(apts, apts.with_name("apts.instagram-bak"))
     apts.write_text("\n".join(merged) + "\n", encoding="utf-8")
