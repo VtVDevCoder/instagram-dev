@@ -2,13 +2,26 @@
   "slug": "2026-11-29-portfolio",
   "subject": "https://vtvdevcoder.github.io/",
   "type": "reel",
-  "status": "draft",
+  "status": "published",
   "files": [
     "reel.mp4"
   ],
   "storyboard": "storyboard.json",
   "caption_file": "caption.md",
-  "published_at": null,
-  "media_id": null,
-  "permalink": null
+  "published_at": "2026-12-01T12:01:00-03:00",
+  "media_id": "18022193462957753",
+  "permalink": "https://www.instagram.com/reel/DgaQI17iJDP/",
+  "metrics": {
+    "views": 172,
+    "reach": 128,
+    "likes": 1,
+    "shares": 0,
+    "follows": 0,
+    "comments": 0,
+    "saves": 0,
+    "avg_watch_s": 6,
+    "duration_s": 19.9,
+    "total_watch": "15m38s",
+    "source": "Insights export 2026-11-10..2026-12-09"
+  }
 }

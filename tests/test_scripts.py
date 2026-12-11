@@ -132,3 +132,43 @@ def test_schedule_media_args_use_pages_urls() -> None:
     assert args[:2] == ["--type", "reel"]
     assert args[3] == "https://vtvdevcoder.github.io/instagram-dev/reel/2026-11-29-portfolio/reel.mp4"
     assert "--caption-file" in args
+
+
+def test_soundtrack_is_deterministic_per_seed_and_varies_between_seeds() -> None:
+    import numpy as np
+    import soundtrack
+
+    a = soundtrack.synth(4.0, "post-a")
+    assert np.array_equal(a, soundtrack.synth(4.0, "post-a"))
+    assert len(a) == 4 * soundtrack.SAMPLE_RATE
+    assert float(np.max(np.abs(a))) <= 1.0
+    seeds = [f"post-{i}" for i in range(12)]
+    assert len({soundtrack.pick(s)[0] for s in seeds}) > 1
+    assert not np.array_equal(a, soundtrack.synth(4.0, "post-b"))
+
+
+def test_check_rejects_silent_video(tmp_path: Path) -> None:
+    silent = tmp_path / "silent.mp4"
+    subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=black:s=1080x1920:r=30:d=4",
+         "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000", "-shortest",
+         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", str(silent)],
+        check=True,
+    )  # fmt: skip
+    report = media.check_video(silent)
+    assert any("LUFS" in e for e in report.errors)
+
+
+def test_soundtrack_add_fixes_silent_video(tmp_path: Path) -> None:
+    import soundtrack
+
+    silent = tmp_path / "silent.mp4"
+    subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=black:s=1080x1920:r=30:d=6",
+         "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000", "-shortest",
+         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", str(silent)],
+        check=True,
+    )  # fmt: skip
+    out = tmp_path / "with-track.mp4"
+    soundtrack.add_to_video(silent, out, seed="x")
+    assert media.check_video(out).errors == []

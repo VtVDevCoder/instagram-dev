@@ -1,3 +1,5 @@
-A logo that becomes a 3D object and opens as you scroll. three.js and WebGL. Link in bio.
+A flat logo that turns into a 3D object, opens as you scroll and spins when you tap it. 🌀
 
-#threejs #webgl #javascript #webdev #creativecoding
+Built with three.js and WebGL for OutCortex. I build sites and apps that people remember. Need one? Link in bio or DM me.
+
+#threejs #webgl #javascript #webdev #creativecoding #frontend #freelancedeveloper

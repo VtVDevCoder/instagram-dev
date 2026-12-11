@@ -1,0 +1,34 @@
+{
+  "slug": "2026-12-10-portfolio-redesign",
+  "subject": "https://vtvdevcoder.github.io/",
+  "angle": "Portfolio redesign where every design rule is an automated check with a must-fail control",
+  "type": "carousel",
+  "status": "manual",
+  "files": [
+    "01-hook.jpg",
+    "02-light.jpg",
+    "03-dark.jpg",
+    "04-code.jpg",
+    "05-numbers.jpg",
+    "06-work.jpg",
+    "07-cta.jpg"
+  ],
+  "caption_file": "caption.md",
+  "alt": [
+    "Text card over the new portfolio: My portfolio was 36 screens long. Now it's 4.",
+    "Portfolio home on a phone in the light theme: photo of Aegon Strahlend, full-stack developer in Santa Catarina, Brazil, with email and LinkedIn links.",
+    "The same home page in the dark theme, with a language menu and a theme toggle in the header.",
+    "Code card: the check that measures how far each element drifts sideways while the page scrolls, failing above 24 pixels.",
+    "Text card: 12 checks, each one has a test that must fail. 36.5 to 4.1 screens to scroll, Lighthouse 100/100, light and dark themes, 3 languages.",
+    "Selected work section in the dark theme, showing the Onigloo client project with its green landing page.",
+    "Text card: Link in bio."
+  ],
+  "published_at": null,
+  "media_id": null,
+  "permalink": null,
+  "follow_ups": [
+    "Story: poll 'Light or dark theme?' using slides 2 and 3 (manual sticker), link sticker to the site.",
+    "Carousel: how a must-fail test proves a check works, with the contrast check as the example.",
+    "Reel: the theme toggle and language switch in 3 seconds each, with the generated soundtrack."
+  ]
+}

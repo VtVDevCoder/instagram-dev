@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -17,6 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from PIL import Image, ImageDraw, ImageFont
+from soundtrack import TARGET_LUFS, loudnorm_args, write_wav
 
 SIZES: dict[str, tuple[int, int]] = {"feed": (1080, 1350), "story": (1080, 1920), "square": (1080, 1080)}
 IMAGE_MAX_BYTES = 8 * 1024 * 1024
@@ -25,6 +27,7 @@ VIDEO_MIN_S, VIDEO_MAX_S = 3.0, 900.0
 VIDEO_EXTS = {".mp4", ".mov"}
 HOOK_FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
 HOOK_SECONDS = 2.8
+LUFS_TOLERANCE = 2.0  # muted/silent video reads as about -70 LUFS
 
 
 @dataclass
@@ -63,6 +66,18 @@ def probe(path: Path) -> dict[str, Any]:
     return data
 
 
+def loudness(path: Path) -> float:
+    """Integrated loudness (EBU R128) of the file's audio, in LUFS."""
+    log = subprocess.run(
+        ["ffmpeg", "-nostats", "-i", str(path), "-map", "0:a:0", "-af", "ebur128", "-f", "null", "-"],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stderr
+    found = re.findall(r"I:\s+(-?[\d.]+|-inf) LUFS", log)
+    return float(found[-1]) if found else float("-inf")
+
+
 def check_video(path: Path) -> Report:
     errors: list[str] = []
     data = probe(path)
@@ -86,8 +101,12 @@ def check_video(path: Path) -> Report:
     if not (VIDEO_MIN_S <= duration <= VIDEO_MAX_S):
         errors.append(f"duration {duration:.1f}s outside 3s-15min")
     if audio is None:
-        errors.append("no audio track (add silence or music)")
-    return Report(path, errors, f"h264 {width}x{height} {fps:.0f}fps {duration:.1f}s")
+        errors.append("no audio track: run scripts/soundtrack.py add")
+        return Report(path, errors, f"h264 {width}x{height} {fps:.0f}fps {duration:.1f}s")
+    lufs = loudness(path)
+    if abs(lufs - TARGET_LUFS) > LUFS_TOLERANCE:
+        errors.append(f"audio {lufs:.1f} LUFS, need {TARGET_LUFS:.0f}±{LUFS_TOLERANCE:.0f}: run scripts/soundtrack.py add")
+    return Report(path, errors, f"h264 {width}x{height} {fps:.0f}fps {duration:.1f}s {lufs:.1f} LUFS")
 
 
 def cmd_check(files: list[str]) -> int:
@@ -139,6 +158,8 @@ def render_hook(text: str, dst: Path) -> None:
 
 def cmd_reel(frames: str, dst: str, fps: int, hook: str = "") -> int:
     pattern = str(Path(frames) / "%05d.jpg")
+    track = Path(frames) / "soundtrack.wav"
+    write_wav(track, len(list(Path(frames).glob("[0-9]*.jpg"))) / fps, seed=Path(dst).parent.name)
     fit = "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2"
     extra_inputs: list[str] = []
     graph = f"[0:v]{fit},format=yuv420p[v]"
@@ -157,10 +178,8 @@ def cmd_reel(frames: str, dst: str, fps: int, hook: str = "") -> int:
             str(fps),
             "-i",
             pattern,
-            "-f",
-            "lavfi",
             "-i",
-            "anullsrc=channel_layout=stereo:sample_rate=48000",
+            str(track),
             *extra_inputs,
             "-filter_complex",
             graph,
@@ -176,10 +195,7 @@ def cmd_reel(frames: str, dst: str, fps: int, hook: str = "") -> int:
             "20",
             "-profile:v",
             "high",
-            "-c:a",
-            "aac",
-            "-b:a",
-            "128k",
+            *loudnorm_args(),
             "-shortest",
             "-movflags",
             "+faststart",
