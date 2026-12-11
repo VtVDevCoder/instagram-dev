@@ -2,13 +2,27 @@
   "slug": "2026-11-30-outcortex",
   "subject": "https://vtvdevcoder.github.io/outcortex/",
   "type": "reel",
-  "status": "manual",
+  "status": "published",
   "files": [
     "reel.mp4"
   ],
   "storyboard": "storyboard.json",
   "caption_file": "caption.md",
-  "published_at": null,
-  "media_id": null,
-  "permalink": null
+  "published_at": "2026-12-10T13:30:44-03:00",
+  "media_id": "18137222143681899",
+  "permalink": "https://www.instagram.com/reel/DgxlkLHCQly/",
+  "metrics": {
+    "reach": 76,
+    "views": 93,
+    "saved": 0,
+    "shares": 0,
+    "likes": 0,
+    "comments": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 2703,
+    "ig_reels_video_view_total_time": 216298,
+    "duration_s": 18.4,
+    "source": "Graph API",
+    "fetched_at": "2026-12-11T14:29:55+00:00"
+  }
 }

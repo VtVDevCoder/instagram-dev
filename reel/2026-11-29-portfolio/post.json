@@ -22,6 +22,11 @@
     "avg_watch_s": 6,
     "duration_s": 19.9,
     "total_watch": "15m38s",
-    "source": "Insights export 2026-11-10..2026-12-09"
+    "source": "Graph API",
+    "saved": 0,
+    "total_interactions": 1,
+    "ig_reels_avg_watch_time": 6471,
+    "ig_reels_video_view_total_time": 938336,
+    "fetched_at": "2026-12-11T14:29:54+00:00"
   }
 }
