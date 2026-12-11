@@ -18,7 +18,7 @@ Quiet hours: on, 20:00–08:00 America/Sao_Paulo.
 | 7 | Copy `docs/for-projects.md` block into other projects' `CLAUDE.md` | owner: which projects | — |
 | 8 | Old handle `vitorhenrique` | — | done 2026-12-10 (`package.json`, `docs/meta-setup.md`) |
 | 9 | Graph API auto-publishing | owner: "ok" per piece | token works; develop merged into main 2026-12-11 (PR #1), Pages serves the new media |
-| 11 | Portfolio news (2026-12-11): `/shop/` (Sal & Linho store, orders by WhatsApp), smart menu and booking in progress, old index moved to `/story/` | owner: language + shop facts | Reel 2026-12-13 = shop; menu/booking posted only once shipped |
+| 11 | Portfolio news (2026-12-11): `/shop/` (Sal & Linho store, orders by WhatsApp), smart menu and booking in progress, old index moved to `/story/` | — | Reel 2026-12-13 = shop as a customizable demo store (brand, niche, palette), not a client; PT-BR test; bio link `?src=instagram` (owner); menu/booking posted only once shipped |
 | 10 | Next ideas (theme poll Story; failing-test carousel; theme/language Reel) | — | after the metrics cycle |
 
 ## Critique: carousel `post/2026-11-30-outcortex` (2026-12-10)
@@ -30,5 +30,6 @@ Quiet hours: on, 20:00–08:00 America/Sao_Paulo.
 
 ## Decisions
 - 2026-12-10: quiet hours on (20:00–08:00).
+- 2026-12-11: language test: PT-BR + one English caption line; review after 2 pieces. Sal & Linho is a demo store (say so in posts).
 - 2026-12-11: API path = Instagram API with Facebook Login + System User token (never expires); see `docs/meta-setup.md`.
 - 2026-12-10: OutCortex carousel not posted as drafted (repeats the Reel's hook, 10 slides, weak CTA); rebuilt per growth plan. Decided by Claude at the owner's request.

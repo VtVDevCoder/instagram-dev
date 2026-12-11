@@ -21,6 +21,7 @@ Funnel in 30 days: 5 profile visits, 2 link taps, 0 follows, 0 DMs.
 6. **The sale cannot be measured.** "Link in bio" leads to the portfolio, but nothing counts visits from Instagram or contact clicks.
 
 7. **Wrong language for the audience.** Followers (API, 2026-12-11): 146 of 172 in Brazil, 108 in Greater Florianópolis (São José 77). Every caption and on-screen text is in English.
+   The owner notes the followers are acquaintances, not prospects: buyers must come from non-follower reach (Reels, local hashtags, location tag). Test from 2026-12-11: PT-BR content (+1 English line for recruiters), judged after 2 pieces.
 8. **Sales tracking already exists.** The portfolio loads `/assets/analytics.js` (no cookies) and reads `?src=`: the bio link should be `https://vtvdevcoder.github.io/?src=instagram`.
 
 ## Targets (by 2027-01-10, per piece unless stated)
@@ -71,6 +72,6 @@ Funnel in 30 days: 5 profile visits, 2 link taps, 0 follows, 0 DMs.
 | Date | Piece | Tests |
 |---|---|---|
 | 2026-12-11 12:00 | Carousel portfolio redesign (approved) | client-value angle on carousel |
-| 2026-12-13 12:00 | Reel 8 s: theme + language switch on the portfolio | short Reel, payoff first |
+| 2026-12-13 12:00 | Reel 8 s: the customizable store (`/shop/`): same store, another brand, niche and palette | short Reel, payoff first, PT-BR |
 | 2026-12-15 12:00 | Carousel OutCortex rebuilt: "a contact form that emails you, no server", 6 slides | slide-2 re-hook + keyword CTA |
 | daily | Story with poll/slider ("light or dark theme?") | interaction signal |
