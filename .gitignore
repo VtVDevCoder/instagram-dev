@@ -7,3 +7,4 @@ node_modules/
 post/*/raw/
 reel/*/raw/
 story/*/raw/
+*.mp4
