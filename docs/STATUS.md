@@ -37,7 +37,7 @@ Quiet hours: on, 20:00–08:00 America/Sao_Paulo.
 - Proposed angle: "A contact form that sends real email with no server" (cost argument for clients), ≤7 slides, CTA "Need a site with a working contact form? DM 'SITE'". Date: decide after the Reel's Insights on 2026-12-12; earliest 2026-12-14.
 
 ## Decisions
-- 2026-12-10: quiet hours on (20:00–08:00).
+- 2026-12-10: quiet hours on (20:00–08:00); set by Claude, confirmed by the owner 2026-12-17.
 - 2026-12-11: language test: PT-BR + one English caption line; review after 2 pieces. Sal & Linho is a demo store (say so in posts).
 - 2026-12-11: API path = Instagram API with Facebook Login + System User token (never expires); see `docs/meta-setup.md`.
 - 2026-12-10: OutCortex carousel not posted as drafted (repeats the Reel's hook, 10 slides, weak CTA); rebuilt per growth plan. Decided by Claude at the owner's request.
