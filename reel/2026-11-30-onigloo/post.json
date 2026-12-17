@@ -12,8 +12,8 @@
   "media_id": "18349959334255544",
   "permalink": "https://www.instagram.com/reel/DgkchHCBLRH/",
   "metrics": {
-    "views": 17,
-    "reach": 10,
+    "views": 25,
+    "reach": 12,
     "likes": 1,
     "shares": 0,
     "follows": 0,
@@ -23,8 +23,8 @@
     "source": "Graph API",
     "saved": 0,
     "total_interactions": 1,
-    "ig_reels_avg_watch_time": 3956,
-    "ig_reels_video_view_total_time": 43516,
-    "fetched_at": "2026-12-11T14:29:55+00:00"
+    "ig_reels_avg_watch_time": 6761,
+    "ig_reels_video_view_total_time": 114942,
+    "fetched_at": "2026-12-17T12:28:42+00:00"
   }
 }
