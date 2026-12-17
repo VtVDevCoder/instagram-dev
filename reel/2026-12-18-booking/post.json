@@ -1,0 +1,21 @@
+{
+  "slug": "2026-12-18-booking",
+  "subject": "https://vtvdevcoder.github.io/booking/",
+  "type": "reel",
+  "status": "scheduled",
+  "angle": "Customizable demo booking page: same agenda, another service business; client books alone, confirmation by WhatsApp",
+  "language": "pt-BR (+1 English line)",
+  "files": [
+    "reel.mp4"
+  ],
+  "storyboard": "storyboard.json",
+  "caption_file": "caption.md",
+  "pinned_comment": "Teste a agenda e coloque a sua marca: vtvdevcoder.github.io/booking/ (os negócios são fictícios). Quer a sua? Me manda AGENDA na DM.",
+  "dm_keyword": "AGENDA",
+  "published_at": null,
+  "media_id": null,
+  "permalink": null,
+  "follow_ups": [
+    "Story right after the Reel: share it + question sticker 'Que serviço você agenda hoje?' + link sticker to /booking/?src=ig-story."
+  ]
+}

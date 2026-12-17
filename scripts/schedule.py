@@ -32,7 +32,9 @@ def load() -> list[dict[str, Any]]:
 
 
 def save(items: list[dict[str, Any]]) -> None:
-    SCHEDULE.write_text(json.dumps(items, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    # One item per line, so a status change shows as a one-line diff.
+    lines = ",\n".join("  " + json.dumps(i, ensure_ascii=False) for i in items)
+    SCHEDULE.write_text("[\n" + lines + "\n]\n", encoding="utf-8")
 
 
 def due(items: list[dict[str, Any]], now: datetime) -> list[dict[str, Any]]:

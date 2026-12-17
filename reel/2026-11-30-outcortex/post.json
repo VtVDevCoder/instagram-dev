@@ -12,17 +12,17 @@
   "media_id": "18137222143681899",
   "permalink": "https://www.instagram.com/reel/DgxlkLHCQly/",
   "metrics": {
-    "reach": 76,
-    "views": 93,
+    "reach": 81,
+    "views": 105,
     "saved": 0,
     "shares": 0,
     "likes": 0,
     "comments": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 2703,
-    "ig_reels_video_view_total_time": 216298,
+    "ig_reels_avg_watch_time": 3313,
+    "ig_reels_video_view_total_time": 308113,
     "duration_s": 18.4,
     "source": "Graph API",
-    "fetched_at": "2026-12-11T14:29:55+00:00"
+    "fetched_at": "2026-12-17T12:28:43+00:00"
   }
 }

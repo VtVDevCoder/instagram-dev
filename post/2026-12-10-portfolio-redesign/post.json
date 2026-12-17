@@ -30,5 +30,18 @@
     "Story: poll 'Light or dark theme?' using slides 2 and 3 (manual sticker), link sticker to the site.",
     "Carousel: how a must-fail test proves a check works, with the contrast check as the example.",
     "Reel: the theme toggle and language switch in 3 seconds each, with the generated soundtrack."
-  ]
+  ],
+  "metrics": {
+    "reach": 29,
+    "views": 89,
+    "saved": 0,
+    "shares": 0,
+    "likes": 0,
+    "comments": 0,
+    "total_interactions": 0,
+    "profile_visits": 10,
+    "follows": 0,
+    "source": "Graph API",
+    "fetched_at": "2026-12-17T12:28:40+00:00"
+  }
 }
