@@ -1,27 +1,34 @@
 # Status
 
-Last update: 2026-12-11 11:30 (America/Sao_Paulo)
+Last update: 2026-12-17 14:00 (America/Sao_Paulo)
 
-Phase: API token working (cloud environment `instagram-dev`, secret for graph.facebook.com). Auto-publishing needs develop in main (GitHub Pages URLs).
+Phase: automatic publishing runs on the owner's computer. `python3 autopost.py` (installed 2026-12-17) set up cron:
+`scripts/publish-cron.sh` every 5 min 08:00-19:55 publishes due reels from `schedule.json`, reschedules posts >3 h late,
+commits and pushes `develop`. No Claude scheduled task publishes anymore. Stories stay manual (`docs/stories.md`).
 Quiet hours: on, 20:00–08:00 America/Sao_Paulo.
+
+## Where things are
+- Access: Instagram API with Facebook Login, System User token (never expires) of app `auto-post-bot`; IG user 17841454991636098.
+  Token lives in the owner's local `.env` (clone `~/Documents/repos/private/instagram_dev`) and as a cloud network secret for
+  graph.facebook.com (environment `instagram-dev`). Never in the repo or the chat.
+- Owner's calcurse is synced from a second clone (`~/Documents/repos/public/instagram-dev`, cron every 30 min, pulls develop).
+- Metrics: `scripts/insights.py pull` then `report` (targets: reach ≥300, (saves+shares)/reach ≥2 %, Reel watch ≥60 %).
+- Plan: `docs/growth-plan.md` (approved 2026-12-11; Claude owns retention). Bio (2026-12-17): only link = `/shop/?src=instagram`.
 
 ## Pending
 | # | Item | Waits on | Next step |
 |---|---|---|---|
-| 1 | Reel `reel/2026-11-30-outcortex` | — | published 2026-12-10 13:30; ids and metrics via API (reach 76, avg watch 2.7 s of 18.4 s = 15 %) |
-| 2 | Story `story/2026-11-30-outcortex`, 2026-12-10 18:30, manual | owner: post it | before posting, open the link sticker URL and check the 3D logo is still at `/` (`/outcortex/story/` returned 404 on 2026-12-10) |
-| 3 | Carousel `post/2026-12-10-portfolio-redesign`, approved for 2026-12-11 12:00, manual | owner: post it | permalink; Insights 2026-12-13; compare with the 2026-12-10 Reel |
-| 4 | Carousel `post/2026-11-30-outcortex` (on_hold) | 2026-12-12 Insights | rebuild per `docs/growth-plan.md`; earliest 2026-12-15 |
-| 5 | Reconcile `schedule.json` 2026-11-29 → 2026-12-08 | — | done 2026-12-10 from the CSVs (Onigloo Story matched by date only; an extra Story 2026-12-01 19:54 is not in the repo) |
-| 6 | Insights CSVs | — | read 2026-12-10: 4 feed pieces + 3 Stories (the "31 rows" were multi-line captions). Conclusions in `docs/growth-plan.md` |
-| 6b | Retention/reach/sales plan | — | approved 2026-12-11; Claude owns retention; `scripts/insights.py` pull/report |
-| 7 | Copy `docs/for-projects.md` block into other projects' `CLAUDE.md` | owner: which projects | — |
-| 8 | Old handle `vitorhenrique` | — | done 2026-12-10 (`package.json`, `docs/meta-setup.md`) |
-| 9 | Graph API auto-publishing | owner: "ok" per piece | token works; develop merged into main 2026-12-11 (PR #1), Pages serves the new media |
-| 11 | Portfolio news (2026-12-11): `/shop/` (Sal & Linho store, orders by WhatsApp), smart menu and booking in progress, old index moved to `/story/` | — | Reel 2026-12-13 = shop as a customizable demo store (brand, niche, palette), not a client; PT-BR test; bio link `?src=instagram` (owner); menu/booking posted only once shipped |
-| 12 | Publishing moved to the owner's computer (2026-12-17) | owner: run `python3 autopost.py` with the token | cloud scheduled tasks deleted; cron publishes reels 17/19/21 12:00 and reschedules anything >3 h late (stories move with it); bio link to `/shop/?src=instagram` (owner) |
-| 13 | Carousel format DROPPED (2 misses) | new angle | `post/2026-11-30-outcortex` stays on_hold until it has one |
-| 10 | Next ideas (theme poll Story; failing-test carousel; theme/language Reel) | — | after the metrics cycle |
+| 1 | Reel `reel/2026-12-13-shop`, published 2026-12-17 12:01 via API (media 18091182620705948, https://www.instagram.com/reel/DhDc3ONsTZb/) | 24-48 h | pull insights 2026-12-18/19; compare with OutCortex Reel (15 % watch); pinned comment posted and pinned by owner |
+| 2 | Story `story/2026-12-13-shop` | owner | posting by hand 2026-12-17 afternoon; answer question-sticker replies by DM |
+| 3 | Reels booking 2026-12-19 12:00 and menu 2026-12-21 12:00 (approved, scheduled) | owner's cron | teaser stories 18/12 and 20/12 18:30 and share stories 12:15, all manual (`docs/stories.md`) |
+| 4 | Local cron push without password not verified | owner | run `GIT_TERMINAL_PROMPT=0 git push --dry-run origin develop` in the private clone |
+| 5 | Language test (PT-BR + 1 EN line) | shop + booking Reels | review after the booking Reel's insights |
+| 6 | Bio text and profile name in Portuguese | owner | proposed 2026-12-17: bio "Faço sites, lojas e agendas online para negócios de São José e Floripa. / O pedido ou o horário cai direto no seu WhatsApp. / 👇 Teste com a sua marca"; name "Aegon \| Sites e apps para negócios" |
+| 7 | Carousel format DROPPED (2 misses in a row) | new angle | `post/2026-11-30-outcortex` stays on_hold |
+| 8 | Bio link to `/negocios/?src=instagram` (sales page) | after the shop week | propose to owner |
+| 9 | Daily insights scheduled task `trig_01LxSrkrV9XBwn6hKjVp2qyU` cannot push (fresh session) | owner | add the repo to its sources in the routines UI, or delete it and pull insights by hand |
+| 10 | Copy `docs/for-projects.md` block into other projects' `CLAUDE.md` | owner: which projects | — |
+| 11 | Next ideas (theme poll Story; failing-test carousel; theme/language Reel) | — | after the metrics cycle |
 
 ## Critique: carousel `post/2026-11-30-outcortex` (2026-12-10)
 - Same hook as the OutCortex Reel posted today ("the logo is a 3D object that opens as you scroll"): two days later the same people see the same idea.
@@ -35,3 +42,6 @@ Quiet hours: on, 20:00–08:00 America/Sao_Paulo.
 - 2026-12-11: language test: PT-BR + one English caption line; review after 2 pieces. Sal & Linho is a demo store (say so in posts).
 - 2026-12-11: API path = Instagram API with Facebook Login + System User token (never expires); see `docs/meta-setup.md`.
 - 2026-12-10: OutCortex carousel not posted as drafted (repeats the Reel's hook, 10 slides, weak CTA); rebuilt per growth plan. Decided by Claude at the owner's request.
+- 2026-12-17: publishing moved to the owner's computer (`autopost.py` + cron); cloud scheduled tasks deleted. Missed posts move to the next free day, keeping 2 days between feed posts.
+- 2026-12-17: booking and menu Reels approved for 19/12 and 21/12 12:00, with countdown teaser stories the evening before.
+- 2026-12-17: bio keeps a single link (shop); GitHub removed.
