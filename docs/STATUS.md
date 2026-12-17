@@ -1,6 +1,6 @@
 # Status
 
-Last update: 2026-12-17 14:00 (America/Sao_Paulo)
+Last update: 2026-12-17 19:00 (America/Sao_Paulo)
 
 Phase: automatic publishing runs on the owner's computer. `python3 autopost.py` (installed 2026-12-17) set up cron:
 `scripts/publish-cron.sh` every 5 min 08:00-19:55 publishes due reels from `schedule.json`, reschedules posts >3 h late,
@@ -21,7 +21,6 @@ Quiet hours: on, 20:00–08:00 America/Sao_Paulo.
 | 1 | Reel `reel/2026-12-13-shop`, published 2026-12-17 12:01 via API (media 18091182620705948, https://www.instagram.com/reel/DhDc3ONsTZb/) | 24-48 h | pull insights 2026-12-18/19; compare with OutCortex Reel (15 % watch); pinned comment posted and pinned by owner |
 | 2 | Story `story/2026-12-13-shop` | owner | posting by hand 2026-12-17 afternoon; answer question-sticker replies by DM |
 | 3 | Reels booking 2026-12-19 12:00 and menu 2026-12-21 12:00 (approved, scheduled) | owner's cron | teaser stories 18/12 and 20/12 18:30 and share stories 12:15, all manual (`docs/stories.md`) |
-| 4 | Local cron push without password not verified | owner | run `GIT_TERMINAL_PROMPT=0 git push --dry-run origin develop` in the private clone |
 | 5 | Language test (PT-BR + 1 EN line) | shop + booking Reels | review after the booking Reel's insights |
 | 6 | Bio text and profile name in Portuguese | owner | proposed 2026-12-17: bio "Faço sites, lojas e agendas online para negócios de São José e Floripa. / O pedido ou o horário cai direto no seu WhatsApp. / 👇 Teste com a sua marca"; name "Aegon \| Sites e apps para negócios" |
 | 7 | Carousel format DROPPED (2 misses in a row) | new angle | `post/2026-11-30-outcortex` stays on_hold |
@@ -44,4 +43,5 @@ Quiet hours: on, 20:00–08:00 America/Sao_Paulo.
 - 2026-12-10: OutCortex carousel not posted as drafted (repeats the Reel's hook, 10 slides, weak CTA); rebuilt per growth plan. Decided by Claude at the owner's request.
 - 2026-12-17: publishing moved to the owner's computer (`autopost.py` + cron); cloud scheduled tasks deleted. Missed posts move to the next free day, keeping 2 days between feed posts.
 - 2026-12-17: booking and menu Reels approved for 19/12 and 21/12 12:00, with countdown teaser stories the evening before.
+- 2026-12-17: owner confirmed the private clone pushes without a password (`GIT_TERMINAL_PROMPT=0 git push --dry-run` passed).
 - 2026-12-17: bio keeps a single link (shop); GitHub removed.
