@@ -1,0 +1,14 @@
+{
+  "slug": "2026-12-20-menu-teaser",
+  "type": "story",
+  "status": "manual",
+  "files": ["background.jpg"],
+  "manual_stickers": [
+    "Background: background.jpg (hero of https://vtvdevcoder.github.io/menu/), full screen.",
+    "Text in band 2, centered: 'Amanhã 12h: pedido que chega pronto no WhatsApp'.",
+    "Countdown sticker in band 7, centered: title 'Reel do cardápio', ends 21/12 12:00.",
+    "Bands 1, 9 and 10 empty. No Instagram music."
+  ],
+  "published_at": null,
+  "media_id": null
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "2026-12-18-booking-teaser",
+  "type": "story",
+  "status": "manual",
+  "files": ["background.jpg"],
+  "manual_stickers": [
+    "Background: background.jpg (hero of https://vtvdevcoder.github.io/booking/), full screen.",
+    "Text in band 2, centered: 'Amanhã 12h: uma agenda que serve para qualquer negócio'.",
+    "Countdown sticker in band 7, centered: title 'Reel da agenda', ends 19/12 12:00 (viewers tap 'remind me').",
+    "Bands 1, 9 and 10 empty. No Instagram music."
+  ],
+  "published_at": null,
+  "media_id": null
+}
