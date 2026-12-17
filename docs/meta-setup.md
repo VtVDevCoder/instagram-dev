@@ -19,14 +19,16 @@ GitHub Pages: repo Settings → Pages → Source "Deploy from a branch" → `mai
 
 ## Publishing from your own computer (cron)
 
-`scripts/publish-cron.sh` publishes every item in `schedule.json` that is approved, `scheduled` and due.
-It runs on your computer, so nothing depends on a Claude session being alive.
+One command, safe to re-run, from your clone on `develop`:
 
-1. In your clone, on `develop`, put the token in the git-ignored `.env` (`IG_ACCESS_TOKEN=...`).
-2. Check the token: `set -a; . ./.env; set +a; python3 scripts/ig.py whoami`.
-3. Install: `(crontab -l; echo "*/5 8-19 * * * $PWD/scripts/publish-cron.sh") | crontab -`
-   (every 5 minutes from 08:00 to 19:55; quiet hours stay quiet).
-4. Each run pulls `develop`, publishes what is due, then commits and pushes `schedule.json`.
-   Log: `~/.local/state/instagram-dev/publish.log`. `DRY_RUN=1` prints the requests and sends nothing.
+    python3 autopost.py            # add --dry-run to check everything and publish nothing
 
-A `failed` item is never retried by itself: read the error in `schedule.json`, fix it, set it back to `scheduled`.
+It pulls `develop`, asks for the token once (hidden; saved in the git-ignored `.env`) and checks it, installs or
+repairs the cron lines (publish every 5 minutes from 08:00 to 19:55, calcurse sync every 30 minutes), runs a
+publish pass now and prints what is coming.
+
+Each cron run (`scripts/publish-cron.sh`) pulls `develop`, moves feed posts that are more than 3 hours late
+(computer off) to the next free day at the same time, keeping 2 days between posts and moving their stories
+along, publishes what is due, then commits and pushes `schedule.json`.
+A failed post is retried once at the next free slot; after that it stays `failed` for you to look at.
+Log: `~/.local/state/instagram-dev/publish.log`.

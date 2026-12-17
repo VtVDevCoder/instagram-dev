@@ -22,21 +22,25 @@ git pull -q --rebase --autostash || { log "git pull failed"; notify "git pull fa
 [ -f .env ] || { log "no .env with IG_ACCESS_TOKEN"; notify "Falta o .env com o token"; exit 1; }
 set -a; . ./.env; set +a
 
-due="$(python3 scripts/schedule.py due)"
-[ -n "$due" ] || exit 0
-log "due: $due"
-
 if [ "${DRY_RUN:-0}" = 1 ]; then
+  cp schedule.json "$state/schedule.dry.json"
+  python3 scripts/schedule.py reschedule
   python3 scripts/schedule.py publish-due
+  cp "$state/schedule.dry.json" schedule.json
   exit 0
 fi
 
-python3 scripts/schedule.py publish-due --yes
-if git diff --quiet schedule.json; then
-  log "nothing recorded"
-  exit 0
+moved="$(python3 scripts/schedule.py reschedule)"
+[ -z "$moved" ] || { log "$moved"; notify "Reagendado: $moved"; }
+
+due="$(python3 scripts/schedule.py due)"
+if [ -n "$due" ]; then
+  log "due: $due"
+  python3 scripts/schedule.py publish-due --yes || true
+  if grep -q '"status": "failed"' <(git diff schedule.json); then notify "Falha ao publicar, veja schedule.json"; else notify "Publicado: $due"; fi
 fi
-if grep -q '"status": "failed"' <(git diff schedule.json); then notify "Falha ao publicar, veja schedule.json"; else notify "Publicado: $due"; fi
-git commit -q -m "chore: record publish from local cron" schedule.json
+
+git diff --quiet schedule.json && exit 0
+git commit -q -m "chore: record publish and reschedule from local cron" schedule.json
 git -c push.negotiate=true push -q || { log "push failed"; notify "Publicou, mas o push falhou"; }
 log "done"
