@@ -1,0 +1,22 @@
+{
+  "slug": "2026-12-13-shop",
+  "subject": "https://vtvdevcoder.github.io/shop/",
+  "type": "reel",
+  "status": "draft",
+  "angle": "Customizable demo store: same store, another brand, niche and palette; orders by WhatsApp",
+  "language": "pt-BR (+1 English line), language test piece 1 of 2",
+  "files": [
+    "reel.mp4"
+  ],
+  "storyboard": "storyboard.json",
+  "caption_file": "caption.md",
+  "pinned_comment": "Teste a loja e coloque a sua marca: vtvdevcoder.github.io/shop/ (toque em \"Ver com a minha marca\"). Quer a sua? Me manda LOJA na DM.",
+  "dm_keyword": "LOJA",
+  "published_at": null,
+  "media_id": null,
+  "permalink": null,
+  "follow_ups": [
+    "Story right after the Reel (manual, see story/2026-12-13-shop/post.json).",
+    "Carousel: a contact form that emails you with no server (OutCortex), 2 days later."
+  ]
+}

@@ -4,6 +4,7 @@
  *   node scripts/capture.js --url URL --out DIR [--size feed|story|square]
  *        [--shot name=TARGET ...] [--reel name=TARGET:FROM-TO --seconds 12 --fps 30]
  *        [--wait 1500] [--desktop] [--hide "#nav,.credit"] [--scheme light|dark]
+ *        [--storage '{"key": value}']  (localStorage set before the page loads; values are JSON-encoded unless strings)
  *
  * TARGET is a CSS selector, optionally with @fraction for sticky/scroll sections:
  *   "#hero"        -> scroll to the element's top
@@ -37,6 +38,7 @@ function parseArgs(argv) {
       case '--fps': opts.fps = Number(value); i++; break;
       case '--desktop': opts.desktop = true; break;
       case '--hide': opts.hide = value; i++; break;
+      case '--storage': opts.storage = JSON.parse(value); i++; break;
       default: throw new Error(`Unknown argument: ${key}`);
     }
   }
@@ -73,6 +75,11 @@ async function main() {
 
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const context = await browser.newContext({ viewport, deviceScaleFactor: scale, isMobile: !opts.desktop, hasTouch: !opts.desktop, ...(opts.scheme ? { colorScheme: opts.scheme } : {}) });
+  if (opts.storage) {
+    await context.addInitScript((entries) => {
+      for (const [k, v] of Object.entries(entries)) localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v));
+    }, opts.storage);
+  }
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
