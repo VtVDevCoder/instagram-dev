@@ -1,0 +1,94 @@
+{
+  "url": "https://vtvdevcoder.github.io/menu/",
+  "out": "reel.mp4",
+  "fps": 30,
+  "wait": 1500,
+  "hide": "[data-bp-open]",
+  "transition": 0.2,
+  "seed": "2026-12-18-menu",
+  "storage": {
+    "lang": "pt"
+  },
+  "beats": [
+    {
+      "name": "burger",
+      "target": "body",
+      "from": 0,
+      "to": 0.02,
+      "seconds": 2.0,
+      "storage": {
+        "mn_brand": {
+          "niche": "burger",
+          "pal": "brasa",
+          "name": "",
+          "headline": "",
+          "about": "",
+          "other": "",
+          "logo": false
+        }
+      },
+      "text": "Um cardápio. Qualquer cozinha.",
+      "position": "top"
+    },
+    {
+      "name": "pizza",
+      "target": "body",
+      "from": 0,
+      "to": 0.02,
+      "seconds": 2.0,
+      "storage": {
+        "mn_brand": {
+          "niche": "pizza",
+          "pal": "tomate",
+          "name": "",
+          "headline": "",
+          "about": "",
+          "other": "",
+          "logo": false
+        }
+      },
+      "text": "Pizzaria",
+      "position": "top"
+    },
+    {
+      "name": "acai",
+      "target": "body",
+      "from": 0,
+      "to": 0.02,
+      "seconds": 2.0,
+      "storage": {
+        "mn_brand": {
+          "niche": "acai",
+          "pal": "roxo",
+          "name": "",
+          "headline": "",
+          "about": "",
+          "other": "",
+          "logo": false
+        }
+      },
+      "text": "Açaí",
+      "position": "top"
+    },
+    {
+      "name": "own",
+      "target": "body",
+      "from": 0,
+      "to": 0.02,
+      "seconds": 2.0,
+      "storage": {
+        "mn_brand": {
+          "niche": "salgados",
+          "pal": "dende",
+          "name": "Sua Marca",
+          "headline": "",
+          "about": "",
+          "other": "",
+          "logo": false
+        }
+      },
+      "text": "Pedido direto no WhatsApp",
+      "position": "top"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "url": "https://vtvdevcoder.github.io/booking/",
+  "out": "reel.mp4",
+  "fps": 30,
+  "wait": 1500,
+  "hide": "[data-bp-open]",
+  "transition": 0.2,
+  "seed": "2026-12-18-booking",
+  "storage": {
+    "lang": "pt"
+  },
+  "beats": [
+    {
+      "name": "barber",
+      "target": "body",
+      "from": 0,
+      "to": 0.02,
+      "seconds": 2.0,
+      "storage": {
+        "bk_brand": {
+          "niche": "barbearia",
+          "pal": "carvao",
+          "name": "",
+          "headline": "",
+          "about": "",
+          "other": "",
+          "logo": false
+        }
+      },
+      "text": "Uma agenda. Qualquer negócio.",
+      "position": "top"
+    },
+    {
+      "name": "salon",
+      "target": "body",
+      "from": 0,
+      "to": 0.02,
+      "seconds": 2.0,
+      "storage": {
+        "bk_brand": {
+          "niche": "salao",
+          "pal": "rosa",
+          "name": "",
+          "headline": "",
+          "about": "",
+          "other": "",
+          "logo": false
+        }
+      },
+      "text": "Salão",
+      "position": "top"
+    },
+    {
+      "name": "pet",
+      "target": "body",
+      "from": 0,
+      "to": 0.02,
+      "seconds": 2.0,
+      "storage": {
+        "bk_brand": {
+          "niche": "pet",
+          "pal": "ceu",
+          "name": "",
+          "headline": "",
+          "about": "",
+          "other": "",
+          "logo": false
+        }
+      },
+      "text": "Pet shop",
+      "position": "top"
+    },
+    {
+      "name": "own",
+      "target": "body",
+      "from": 0,
+      "to": 0.02,
+      "seconds": 2.0,
+      "storage": {
+        "bk_brand": {
+          "niche": "unhas",
+          "pal": "cereja",
+          "name": "Sua Marca",
+          "headline": "",
+          "about": "",
+          "other": "",
+          "logo": false
+        }
+      },
+      "text": "O cliente marca sozinho",
+      "position": "top"
+    }
+  ]
+}
