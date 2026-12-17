@@ -28,7 +28,7 @@
         }
       },
       "text": "Um cardápio. Qualquer cozinha.",
-      "position": "top"
+      "position": "bottom"
     },
     {
       "name": "pizza",
@@ -48,7 +48,7 @@
         }
       },
       "text": "Pizzaria",
-      "position": "top"
+      "position": "bottom"
     },
     {
       "name": "acai",
@@ -68,7 +68,7 @@
         }
       },
       "text": "Açaí",
-      "position": "top"
+      "position": "bottom"
     },
     {
       "name": "own",
@@ -88,7 +88,7 @@
         }
       },
       "text": "Pedido direto no WhatsApp",
-      "position": "top"
+      "position": "bottom"
     }
   ]
 }
