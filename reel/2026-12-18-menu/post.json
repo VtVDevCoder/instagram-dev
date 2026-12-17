@@ -1,0 +1,21 @@
+{
+  "slug": "2026-12-18-menu",
+  "subject": "https://vtvdevcoder.github.io/menu/",
+  "type": "reel",
+  "status": "draft",
+  "angle": "Customizable demo menu: same menu, another kitchen; complete order to WhatsApp",
+  "language": "pt-BR (+1 English line)",
+  "files": [
+    "reel.mp4"
+  ],
+  "storyboard": "storyboard.json",
+  "caption_file": "caption.md",
+  "pinned_comment": "Teste o cardápio e coloque a sua marca: vtvdevcoder.github.io/menu/ (os restaurantes são fictícios). Quer o seu? Me manda CARDÁPIO na DM.",
+  "dm_keyword": "CARDÁPIO",
+  "published_at": null,
+  "media_id": null,
+  "permalink": null,
+  "follow_ups": [
+    "Story right after the Reel: share it + poll 'Você pede por áudio ou por cardápio?' + link sticker to /menu/?src=ig-story."
+  ]
+}
