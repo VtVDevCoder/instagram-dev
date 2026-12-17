@@ -1,6 +1,6 @@
 # Growth plan: retention, reach and sales
 
-Status: proposal (2026-12-10), waiting for the owner's approval of the decisions at the end.
+Status: approved 2026-12-11. Claude owns retention: plan, measurement, format decisions and critique. The owner keeps the final "ok" on every publish.
 Source: Insights export 2026-11-10..2026-12-09 (4 feed pieces, 3 Stories) + in-app screenshots.
 
 ## Diagnosis (data, not impression)
@@ -19,6 +19,10 @@ Funnel in 30 days: 5 profile visits, 2 link taps, 0 follows, 0 DMs.
 4. **Same angle three times** ("my 3D site in three.js"). It talks to devs (#threejs) and gives a client nothing to save or send: 0 saves and 0 shares on every piece.
 5. **Carousels waste slide 2.** Instagram shows slide 2 again to people who did not swipe; ours is a plain screenshot or a near copy of slide 1. 10 slides is long for a cold audience.
 6. **The sale cannot be measured.** "Link in bio" leads to the portfolio, but nothing counts visits from Instagram or contact clicks.
+
+7. **Wrong language for the audience.** Followers (API, 2026-12-11): 146 of 172 in Brazil, 108 in Greater Florianópolis (São José 77). Every caption and on-screen text is in English.
+   The owner notes the followers are acquaintances, not prospects: buyers must come from non-follower reach (Reels, local hashtags, location tag). Test from 2026-12-11: PT-BR content (+1 English line for recruiters), judged after 2 pieces.
+8. **Sales tracking already exists.** The portfolio loads `/assets/analytics.js` (no cookies) and reads `?src=`: the bio link should be `https://vtvdevcoder.github.io/?src=instagram`.
 
 ## Targets (by 2027-01-10, per piece unless stated)
 "Viral" is an outcome of shares, not a target. The lever is the share/save rate.
@@ -59,15 +63,15 @@ Funnel in 30 days: 5 profile visits, 2 link taps, 0 follows, 0 DMs.
 - A ready reply for the "SITE" keyword DM (offer, price range or call link).
 
 ## Measurement (reports a breach by itself)
-- `scripts/insights.py import <csv>`: writes each row into the matching `post.json` `metrics` (by permalink).
+- `scripts/insights.py pull`: Graph API → each published piece's `post.json` `metrics` (Stories only while live, ≤24 h).
 - `scripts/insights.py report`: prints ratios per piece and `FAIL` for any below target; exits non-zero. A format/angle with two `FAIL`s in a row is dropped (existing rule).
-- Negative control: a test fixture with a 0 % save rate must make `report` fail.
-- Average watch time is not in the CSV: the owner sends the Insights screenshot 48 h after each Reel.
+- Negative control: `tests/test_insights.py` — a Reel good on every target except 0 saves/shares must fail.
+- Average watch time comes from the API (`ig_reels_avg_watch_time`). Completion rate and the retention curve are in-app only.
 
 ## Next pieces (one variable each)
 | Date | Piece | Tests |
 |---|---|---|
 | 2026-12-11 12:00 | Carousel portfolio redesign (approved) | client-value angle on carousel |
-| 2026-12-13 12:00 | Reel 8 s: theme + language switch on the portfolio | short Reel, payoff first |
+| 2026-12-13 12:00 | Reel 8 s: the customizable store (`/shop/`): same store, another brand, niche and palette | short Reel, payoff first, PT-BR |
 | 2026-12-15 12:00 | Carousel OutCortex rebuilt: "a contact form that emails you, no server", 6 slides | slide-2 re-hook + keyword CTA |
 | daily | Story with poll/slider ("light or dark theme?") | interaction signal |

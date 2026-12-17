@@ -45,6 +45,10 @@
     "follows": 0,
     "comments": 0,
     "saves": 0,
-    "source": "Insights export 2026-11-10..2026-12-09"
+    "source": "Graph API",
+    "saved": 0,
+    "total_interactions": 0,
+    "profile_visits": 1,
+    "fetched_at": "2026-12-11T14:29:53+00:00"
   }
 }

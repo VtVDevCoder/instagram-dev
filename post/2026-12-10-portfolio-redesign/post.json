@@ -3,7 +3,7 @@
   "subject": "https://vtvdevcoder.github.io/",
   "angle": "Portfolio redesign where every design rule is an automated check with a must-fail control",
   "type": "carousel",
-  "status": "manual",
+  "status": "published",
   "files": [
     "01-hook.jpg",
     "02-light.jpg",
@@ -23,9 +23,9 @@
     "Selected work section in the dark theme, showing the Onigloo client project with its green landing page.",
     "Text card: Link in bio."
   ],
-  "published_at": null,
-  "media_id": null,
-  "permalink": null,
+  "published_at": "2026-12-11T12:01:44-03:00",
+  "media_id": "18158186038558256",
+  "permalink": "https://www.instagram.com/p/Dg0AMiyDHzE/",
   "follow_ups": [
     "Story: poll 'Light or dark theme?' using slides 2 and 3 (manual sticker), link sticker to the site.",
     "Carousel: how a must-fail test proves a check works, with the contrast check as the example.",

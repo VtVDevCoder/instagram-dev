@@ -1,0 +1,23 @@
+{
+  "url": "https://vtvdevcoder.github.io/shop/",
+  "out": "reel.mp4",
+  "fps": 30,
+  "wait": 1500,
+  "hide": "[data-bp-open],.bp-fab",
+  "transition": 0.2,
+  "seed": "2026-12-13-shop",
+  "storage": {"lang": "pt"},
+  "beats": [
+    {"name": "jewelry", "target": "body", "from": 0, "to": 0.02, "seconds": 2.0,
+     "storage": {"sl_brand": {"niche": "semijoias", "pal": "rose", "name": "Sua Marca", "headline": "", "about": "", "other": "", "logo": false}},
+     "text": "Uma loja. Qualquer marca.", "position": "top"},
+    {"name": "linen", "target": "body", "from": 0, "to": 0.02, "seconds": 2.0,
+     "text": "Troque o nicho", "position": "top"},
+    {"name": "sea", "target": "body", "from": 0, "to": 0.02, "seconds": 2.0,
+     "storage": {"sl_brand": {"niche": "roupas", "pal": "mar", "name": "Sua Marca", "headline": "", "about": "", "other": "", "logo": false}},
+     "text": "Troque as cores", "position": "top"},
+    {"name": "gold", "target": "body", "from": 0, "to": 0.02, "seconds": 2.0,
+     "storage": {"sl_brand": {"niche": "semijoias", "pal": "ouro", "name": "Sua Marca", "headline": "", "about": "", "other": "", "logo": false}},
+     "text": "Pedido direto no WhatsApp", "position": "top"}
+  ]
+}
