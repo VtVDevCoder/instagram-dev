@@ -35,3 +35,6 @@ Any `teste*` src is test; a reload does not count again; a random per-browser `v
 (MAC is unreadable from a browser and the Apps Script gets no IP, and an IP is shared on one Wi-Fi);
 opening a `?src=teste-…` link marks that browser as test for later visits. One person on two browsers
 (Instagram in-app vs Chrome) still counts as two visitors.
+Added the same day: the test flag is permanent per browser (survives sessions; only clearing site data resets it) and
+wins over any later link; person links `?p=<name>` store a `person` label per browser (own column, separate from
+`src`), always with the `visitor` ID so same-name people or one person on two devices stay apart.
