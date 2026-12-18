@@ -8,14 +8,14 @@
   {"at": "2026-12-10T12:00:00-03:00", "type": "reel", "path": "reel/2026-11-30-outcortex", "approved": true, "status": "manual", "media_id": "18137222143681899", "published_at": "2026-12-10T13:30:44-03:00", "permalink": "https://www.instagram.com/reel/DgxlkLHCQly/"},
   {"at": "2026-12-10T18:30:00-03:00", "type": "story", "path": "story/2026-11-30-outcortex", "approved": false, "status": "discarded", "media_id": null},
   {"at": "2026-12-11T12:00:00-03:00", "type": "carousel", "path": "post/2026-12-10-portfolio-redesign", "approved": true, "status": "published", "media_id": "18158186038558256", "published_at": "2026-12-11T12:01:44-03:00", "permalink": "https://www.instagram.com/p/Dg0AMiyDHzE/"},
-  {"at": "2026-12-11T12:15:00-03:00", "type": "story", "path": "story/2026-12-10-portfolio-redesign", "approved": true, "status": "manual", "media_id": null, "note": "Share the carousel to Stories by hand: poll 'Light or dark theme?' + link sticker."},
-  {"at": "2026-12-17T12:00:00-03:00", "type": "reel", "path": "reel/2026-12-13-shop", "approved": true, "status": "scheduled", "media_id": null},
-  {"at": "2026-12-17T12:15:00-03:00", "type": "story", "path": "story/2026-12-13-shop", "approved": true, "status": "manual", "media_id": null},
+  {"at": "2026-12-11T12:15:00-03:00", "type": "story", "path": "story/2026-12-10-portfolio-redesign", "approved": true, "status": "posted", "media_id": null, "note": "Share the carousel to Stories by hand: poll 'Light or dark theme?' + link sticker."},
+  {"at": "2026-12-17T12:00:00-03:00", "type": "reel", "path": "reel/2026-12-13-shop", "approved": true, "status": "published", "media_id": "18091182620705948", "permalink": "https://www.instagram.com/reel/DhDc3ONsTZb/", "published_at": "2026-12-17T12:01:18-03:00"},
+  {"at": "2026-12-17T12:15:00-03:00", "type": "story", "path": "story/2026-12-13-shop", "approved": true, "status": "posted", "media_id": null},
   {"at": "2026-12-18T18:30:00-03:00", "type": "story", "path": "story/2026-12-18-booking-teaser", "approved": true, "status": "manual", "media_id": null},
   {"at": "2026-12-19T12:00:00-03:00", "type": "carousel", "path": "post/2026-11-30-outcortex", "approved": false, "status": "on_hold", "media_id": null, "note": "Dropped carousel angle (2 misses); needs a new angle before it gets a date."},
   {"at": "2026-12-19T12:00:00-03:00", "type": "reel", "path": "reel/2026-12-18-booking", "approved": true, "status": "scheduled", "media_id": null},
   {"at": "2026-12-19T12:15:00-03:00", "type": "story", "path": "story/2026-12-18-booking", "approved": true, "status": "manual", "media_id": null},
-  {"at": "2026-12-20T18:30:00-03:00", "type": "story", "path": "story/2026-12-20-menu-teaser", "approved": true, "status": "manual", "media_id": null},
+  {"at": "2026-12-20T18:30:00-03:00", "type": "story", "path": "story/2026-12-18-menu-teaser", "approved": true, "status": "manual", "media_id": null},
   {"at": "2026-12-21T12:00:00-03:00", "type": "reel", "path": "reel/2026-12-18-menu", "approved": true, "status": "scheduled", "media_id": null},
   {"at": "2026-12-21T12:15:00-03:00", "type": "story", "path": "story/2026-12-18-menu", "approved": true, "status": "manual", "media_id": null}
 ]

@@ -16,3 +16,19 @@ Defaults in `scripts/ig.py`: `IG_API_BASE=https://graph.facebook.com/v22.0`, `IG
 If a token leaks: Business settings → System users → revoke it, generate a new one and replace the secret.
 
 GitHub Pages: repo Settings → Pages → Source "Deploy from a branch" → `main` / root. Media is then served at `https://vtvdevcoder.github.io/instagram-dev/...` (the API downloads media from public URLs only).
+
+## Publishing from your own computer (cron)
+
+One command, safe to re-run, from your clone on `develop`:
+
+    python3 autopost.py            # add --dry-run to check everything and publish nothing
+
+It pulls `develop`, asks for the token once (hidden; saved in the git-ignored `.env`) and checks it, installs or
+repairs the cron lines (publish every 5 minutes from 08:00 to 19:55, calcurse sync every 30 minutes), runs a
+publish pass now and prints what is coming.
+
+Each cron run (`scripts/publish-cron.sh`) pulls `develop`, moves feed posts that are more than 3 hours late
+(computer off) to the next free day at the same time, keeping 2 days between posts and moving their stories
+along, publishes what is due, then commits and pushes `schedule.json`.
+A failed post is retried once at the next free slot; after that it stays `failed` for you to look at.
+Log: `~/.local/state/instagram-dev/publish.log`.
