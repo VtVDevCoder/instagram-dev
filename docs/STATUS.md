@@ -26,7 +26,7 @@ Quiet hours: on, 20:00–08:00 America/Sao_Paulo.
 | 7 | Carousel format DROPPED (2 misses in a row) | new angle | `post/2026-11-30-outcortex` stays on_hold |
 | 8 | Bio link to `/negocios/?src=instagram` (sales page) | after the shop week | propose to owner |
 | 9 | Daily insights scheduled task `trig_01LxSrkrV9XBwn6hKjVp2qyU` cannot push (fresh session) | owner | add the repo to its sources in the routines UI, or delete it and pull insights by hand |
-| 12 | Visit counter changes (test prefix, reload dedupe, visitor ID, owner device flag) | conversation "Portfólio · Contador de visitas" | owner redeploys the Apps Script when asked; then read the sheet by `visitor` |
+| 12 | Visit counter 2.11.0 live 2026-12-18 (visitor H, person I, teste* = test, test device flag, reload dedupe); links in the portfolio's `docs/links.md` | owner | open `?src=teste-dono` once per browser (Chrome, Instagram in-app, Firefox) and check the row in the sheet has `visitor` filled; paste the deployed Code.gs (dashboard) into "Portfólio · Contador de visitas" |
 | 10 | Copy `docs/for-projects.md` block into other projects' `CLAUDE.md` | owner: which projects | — |
 | 11 | Next ideas (theme poll Story; failing-test carousel; theme/language Reel) | — | after the metrics cycle |
 
