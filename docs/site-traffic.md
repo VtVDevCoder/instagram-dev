@@ -38,3 +38,9 @@ opening a `?src=teste-…` link marks that browser as test for later visits. One
 Added the same day: the test flag is permanent per browser (survives sessions; only clearing site data resets it) and
 wins over any later link; person links `?p=<name>` store a `person` label per browser (own column, separate from
 `src`), always with the `visitor` ID so same-name people or one person on two devices stay apart.
+
+## Dashboard (2026-12-18)
+The sheet's Apps Script builds a `dashboard` tab (hourly refresh, menu "Dashboard → Atualizar agora"): KPIs, last 30 days,
+overlays (today vs yesterday by hour, this vs last month by day, this vs last year by month), weekdays, hours,
+sources, a 30-day funnel (visit → 2nd page → demo tried → contact click) and top pages. Real traffic only.
+Read the funnel first: it is the sales signal. Hour/weekday charts mean little until there are dozens of real visitors.
