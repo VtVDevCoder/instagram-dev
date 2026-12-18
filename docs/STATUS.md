@@ -56,6 +56,7 @@ Quiet hours: on, 20:00–08:00 America/Sao_Paulo.
 - 2026-12-17: publishing moved to the owner's computer (`autopost.py` + cron); cloud scheduled tasks deleted. Missed posts move to the next free day, keeping 2 days between feed posts.
 - 2026-12-17: booking and menu Reels approved for 19/12 and 21/12 12:00, with countdown teaser stories the evening before.
 - 2026-12-17: owner confirmed the private clone pushes without a password (`GIT_TERMINAL_PROMPT=0 git push --dry-run` passed).
+- 2026-12-18: no paid boost for now (no budget); 0 keyword DMs from the shop Reel. Booking Reel hook changed to "Ainda marca horário por áudio?" + share prompt in caption, on branch `feature/booking-problem-hook`, waiting for the owner's ok (until then the cron would post the old video).
 - 2026-12-17: bio keeps a single link (shop); GitHub removed.
 - 2026-12-18: calcurse view cleaned (`scripts/calcurse_sync.py`): hides `on_hold` and `discarded` items and items older than 14 days;
   `status: published|posted` counts as posted, time taken from `post.json` when schedule.json lacks it; daily `[metrics]` line removed
