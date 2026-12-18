@@ -2,7 +2,7 @@
 
 Source: the portfolio's visit sheet (`assets/analytics.js` → Apps Script), exported by the owner. The sheet is not
 reachable from the cloud session (script.google.com is blocked): ask the owner for a CSV/TSV export.
-Exclude `teste-claude`, `internal`, `/tests/fixtures/` paths and the owner's own visits.
+Exclude every src starting with `teste` (e.g. `teste-claude`, `teste-dono`), `internal`, `/tests/fixtures/` paths and the owner's own visits.
 
 ## 2026-12-18 read (sheet up to 2026-12-18 10:26)
 Shop Reel published 2026-12-17 12:01; bio link `/shop/?src=instagram`; story link `/shop/?src=ig-story` posted ~12:40.
@@ -29,3 +29,9 @@ Shop Reel published 2026-12-17 12:01; bio link `/shop/?src=instagram`; story lin
 The owner clears the sheet before the booking Reel (2026-12-19 12:00) so Instagram measurement starts clean:
 backup download first, data rows deleted, header row kept as is. From then on the owner does not tap his own
 bio/story links (or tells Claude the time when he does).
+
+## Counter changes requested (2026-12-18, conversation "Portfólio · Contador de visitas")
+Any `teste*` src is test; a reload does not count again; a random per-browser `visitor` ID in localStorage
+(MAC is unreadable from a browser and the Apps Script gets no IP, and an IP is shared on one Wi-Fi);
+opening a `?src=teste-…` link marks that browser as test for later visits. One person on two browsers
+(Instagram in-app vs Chrome) still counts as two visitors.
