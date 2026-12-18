@@ -1,0 +1,26 @@
+# Site traffic from Instagram
+
+Source: the portfolio's visit sheet (`assets/analytics.js` → Apps Script), exported by the owner. The sheet is not
+reachable from the cloud session (script.google.com is blocked): ask the owner for a CSV/TSV export.
+Exclude `teste-claude`, `internal`, `/tests/fixtures/` paths and the owner's own visits.
+
+## 2026-12-18 read (sheet up to 2026-12-18 10:26)
+Shop Reel published 2026-12-17 12:01; bio link `/shop/?src=instagram`; story link `/shop/?src=ig-story` posted ~12:40.
+
+| Time (BRT) | src | Landing | Seconds | Went deeper / clicked |
+|---|---|---|---|---|
+| 12:17 | instagram | /shop/ (3 views in 2 s, one visitor) | 6, 16 | no |
+| 12:21 | instagram | / + /shop/ + /story/ (same minute) | 65 on /shop/ | no |
+| 12:22 | facebook | /shop/ | 16 | no |
+| 12:27 | instagram | /shop/ (2 views) | 3, 2 | no |
+| 12:40 | instagram-story | /shop/ | – | no |
+
+- About 4-5 visits from Instagram for 24 reached accounts; some are likely the owner checking the links.
+- 0 visits went past the landing page, 0 "Ver com a minha marca" (niche) events, 0 WhatsApp clicks, 0 keyword DMs.
+- Conclusion: the link gets taps, the shop landing does not turn them into a try or a contact. The CTA that asks for
+  a DM keyword stays the main path; the link is secondary.
+
+## Data-quality problems (portfolio side, reported to "Portfólio · Orquestradora")
+- Untagged test traffic: `src=whatsapp-condominio` views inside `teste-claude` bursts (2026-12-17 ~09:10);
+  `/tests/fixtures/shop/...` views as `direct` (2026-12-16); repeated `internal` depth-1 views of `/negocios/` (2026-12-18).
+- One visitor can log 2-3 `view` events within 2 s (in-app browser reloads): count visits as bursts, not rows.

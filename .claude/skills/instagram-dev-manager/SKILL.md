@@ -25,8 +25,8 @@ Repo layout (originals, one folder per piece): `post/YYYY-MM-DD-slug/` (feed ima
 4. **Compose** — 5–7 slides. Slide 1 = hook card (`node scripts/card.js --bg <best shot>`); slide 2 = a second hook that works alone (Instagram re-shows slide 2 to non-swipers), headline ≥40 px; middle = proof (real screenshots) with at least one code slide (`node scripts/code-card.js`, real trimmed code, ≤45 chars/line) between screenshots, last = CTA card with one keyword action ("DM me SITE"). Stories: `card.js --size story` (keeps the Instagram UI safe zone) + `post.json` listing stickers to add by hand. Every manual instruction (sticker, link, text, mention) states WHERE it goes: split the 9:16 screen into 10 horizontal bands, give the band and alignment for each element (e.g. poll band 2 centered, post card bands 4–7 at ~70% width, link band 8 centered), keep bands 1, 9 and 10 empty (Instagram UI), and include a small text diagram. Convert all to JPEG: `python3 scripts/media.py jpg`.
 5. **Caption** — write `caption.md` (rules below).
 6. **Validate** — `python3 scripts/media.py check <folder>/*.jpg <folder>/*.mp4`; fix every FAIL. Look at each image (Read tool) at phone size and re-run the critique on the result.
-7. **Preview** — show ONLY the compact preview (template below), then wait. Never publish without an explicit "ok".
-8. **Schedule on "ok"** — never publish everything at once. Add/confirm the item in `schedule.json` (spread pieces out: Reel first, Story the same day, carousel 2 days later; ≥2 days between feed posts; default 11:00–12:00 or 17:30–18:30 America/Sao_Paulo) and set `"approved": true` only for what the user approved. Set the item's `"status": "scheduled"`, commit + push develop, merge develop into main so GitHub Pages serves the media (check each URL returns 200 and matches the local size), dry-run `schedule.py publish-due --now <at>`. The owner's local cron (`autopost.py` → `scripts/publish-cron.sh`, every 5 min 08:00–19:55) publishes due items, moves late ones and pushes `schedule.json`; never publish from your own session, a background process or a cloud scheduled task. Stories stay manual (`docs/stories.md`). Metrics: `insights.py pull` + `report`, run by hand. Kit mode (no API token): send the files to the user instead.
+7. **Decide and inform** — since 2026-12-18 the owner delegates approval to Claude: run the critique, decide (publish, rework, move the date or drop), then show the compact preview (template below) as information. Refuse your own weak pieces as you would the owner's.
+8. **Schedule once approved** — never publish everything at once. Add/confirm the item in `schedule.json` (spread pieces out: Reel first, Story the same day, carousel 2 days later; ≥2 days between feed posts; default 11:00–12:00 or 17:30–18:30 America/Sao_Paulo) and set `"approved": true` only for pieces that passed the critique. Set the item's `"status": "scheduled"`, commit + push develop, merge develop into main so GitHub Pages serves the media (check each URL returns 200 and matches the local size), dry-run `schedule.py publish-due --now <at>`. The owner's local cron (`autopost.py` → `scripts/publish-cron.sh`, every 5 min 08:00–19:55) publishes due items, moves late ones and pushes `schedule.json`; never publish from your own session, a background process or a cloud scheduled task. Stories stay manual (`docs/stories.md`). Metrics: `insights.py pull` + `report`, run by hand. Kit mode (no API token): send the files to the user instead.
 9. **Log** — write `post.json` (`type, files, caption, published_at, media_id, permalink, follow_ups`) and commit.
 10. **Follow-ups** — 3 ideas max (1 Story, 1–2 posts), one line each.
 
@@ -58,12 +58,12 @@ Every other project of the owner feeds this repo. When a project asks for conten
 - Hashtags: 5–8 specific (#threejs #webdev #frontend …), at the end. Mentions only of real collaborators/clients.
 - Also write `alt` text per image in `post.json`.
 
-## Preview template (the only thing shown before "ok")
+## Preview template (sent to the owner when a piece is scheduled)
 ```
 Formato: carousel 4:5 · 7 slides | Reel 12s
 Arquivos: post/<slug>/01-hook.jpg … 10-cta.jpg · reel/<slug>/reel.mp4 · story/<slug>/story.jpg
 Legenda: <first line>  (+N linhas, M hashtags)
 Menções: @x
 Crítica: ✓ gancho ✓ legibilidade ✓ contraste ✓ valor técnico ✓ venda ✓ som
-Publicar? (ok / ajustar)
+Agendado: <data hora>
 ```
