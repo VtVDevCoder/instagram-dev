@@ -38,8 +38,8 @@
     "Post: demo auth with localStorage and what changes once a real API comes in."
   ],
   "metrics": {
-    "views": 47,
-    "reach": 17,
+    "views": 49,
+    "reach": 18,
     "likes": 0,
     "shares": 0,
     "follows": 0,
@@ -49,6 +49,6 @@
     "saved": 0,
     "total_interactions": 0,
     "profile_visits": 1,
-    "fetched_at": "2026-12-17T12:28:39+00:00"
+    "fetched_at": "2026-12-18T15:26:58+00:00"
   }
 }

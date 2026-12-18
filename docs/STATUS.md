@@ -29,6 +29,18 @@ Quiet hours: on, 20:00–08:00 America/Sao_Paulo.
 | 10 | Copy `docs/for-projects.md` block into other projects' `CLAUDE.md` | owner: which projects | — |
 | 11 | Next ideas (theme poll Story; failing-test carousel; theme/language Reel) | — | after the metrics cycle |
 
+## Analysis: shop Reel vs earlier Reels (2026-12-18, 24 h after posting)
+| Reel | Length | Reach | Views/reach | Avg watch | Watch % | Saves+shares |
+|---|---|---|---|---|---|---|
+| portfolio 12-01 | 19.9 s | 129 | 1.35 | 6.6 s | 33 % | 0 |
+| onigloo 12-05 | 16.6 s | 12 | 2.17 | 6.4 s | 39 % | 0 |
+| outcortex 12-10 | 18.4 s | 82 | 1.29 | 3.3 s | 18 % | 0 |
+| shop 12-17 | 7.4 s | 24 | 1.75 | 5.6 s | 76 % | 0 |
+- Retention is solved by length: first piece over the 60 % target; people rewatch (loop works).
+- Reach is now the only bottleneck: 24, with 0 saves/shares. Followers (acquaintances) see it first, nobody interacts, so Instagram does not push it to non-followers. Reach n is too small to judge the language test.
+- `report` fires DROP reel (2 misses in a row, both on reach). Booking and menu Reels repeat the same angle ("Uma X. Qualquer Y."): change the hook to the viewer's problem before 19/12, and add a share prompt.
+- Proposed to the owner: problem-first hook on the booking Reel; small paid boost (local business owners) to test whether the content sells when shown to non-followers.
+
 ## Critique: carousel `post/2026-11-30-outcortex` (2026-12-10)
 - Same hook as the OutCortex Reel posted today ("the logo is a 3D object that opens as you scroll"): two days later the same people see the same idea.
 - 2026-12-12 is one day after the portfolio carousel; the skill asks for ≥2 days between feed posts.
