@@ -15,7 +15,7 @@ Shop Reel published 2026-12-17 12:01; bio link `/shop/?src=instagram`; story lin
 | 12:27 | instagram | /shop/ (2 views) | 3, 2 | no |
 | 12:40 | instagram-story | /shop/ | – | no |
 
-- About 4-5 visits from Instagram for 24 reached accounts; some are likely the owner checking the links.
+- About 4-5 visits from Instagram for 24 reached accounts; the owner says these were probably his own checks, so real visits from the shop Reel ≈ 0.
 - 0 visits went past the landing page, 0 "Ver com a minha marca" (niche) events, 0 WhatsApp clicks, 0 keyword DMs.
 - Conclusion: the link gets taps, the shop landing does not turn them into a try or a contact. The CTA that asks for
   a DM keyword stays the main path; the link is secondary.
@@ -24,3 +24,8 @@ Shop Reel published 2026-12-17 12:01; bio link `/shop/?src=instagram`; story lin
 - Untagged test traffic: `src=whatsapp-condominio` views inside `teste-claude` bursts (2026-12-17 ~09:10);
   `/tests/fixtures/shop/...` views as `direct` (2026-12-16); repeated `internal` depth-1 views of `/negocios/` (2026-12-18).
 - One visitor can log 2-3 `view` events within 2 s (in-app browser reloads): count visits as bursts, not rows.
+
+## Reset (2026-12-18)
+The owner clears the sheet before the booking Reel (2026-12-19 12:00) so Instagram measurement starts clean:
+backup download first, data rows deleted, header row kept as is. From then on the owner does not tap his own
+bio/story links (or tells Claude the time when he does).
