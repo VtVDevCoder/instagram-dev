@@ -5,9 +5,12 @@
   python3 scripts/calcurse_sync.py --dry-run  # print the lines, change nothing
 
 Only appointment lines whose description starts with [reel], [story], [carousel], [image] or
-[metrics] are replaced; every other calendar item is kept as is. A copy of the previous file is
+[metrics] are replaced ([metrics] only to remove the old daily line); every other calendar item is kept as is. A copy of the previous file is
 kept next to it as `apts.instagram-bak`. Skips (exit 0) while calcurse is open, because calcurse
 overwrites its data file when it quits.
+
+Items on hold or discarded, and items older than KEEP_DAYS, are left out. This script never writes
+schedule.json: cron pulls with --ff-only, and a local change would stop every later sync.
 """
 
 from __future__ import annotations
@@ -19,36 +22,44 @@ import re
 import shutil
 import subprocess
 import sys
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 TAG = re.compile(r"^\d{2}/\d{2}/\d{4} @ .*\|\[(reel|story|carousel|image|metrics)\] ")
-METRICS_LINE = "12/11/2026 @ 17:41 -> 12/11/2026 @ 17:51 {1D} |[metrics] insights pull (automático)"
 DURATION = timedelta(minutes=30)
+KEEP_DAYS = 14
+HIDDEN = {"on_hold", "discarded"}
+POSTED = {"published", "posted"}
+
+
+def post_meta(path: str) -> dict[str, Any]:
+    post = ROOT / path / "post.json"
+    return json.loads(post.read_text(encoding="utf-8")) if post.exists() else {}
 
 
 def reach_of(path: str) -> Any:
-    post = ROOT / path / "post.json"
-    if not post.exists():
-        return None
-    return (json.loads(post.read_text(encoding="utf-8")).get("metrics") or {}).get("reach")
+    return (post_meta(path).get("metrics") or {}).get("reach")
+
+
+def published_at(item: dict[str, Any]) -> str | None:
+    value = item.get("published_at") or post_meta(item["path"]).get("published_at")
+    return str(value) if value else None
 
 
 def label(item: dict[str, Any], reach: Any) -> str:
     status = item.get("status")
     planned = datetime.fromisoformat(item["at"])
-    if item.get("published_at"):
+    real_at = published_at(item)
+    if real_at or status in POSTED:
         parts = ["postado"]
-        real = datetime.fromisoformat(item["published_at"])
+        real = datetime.fromisoformat(real_at) if real_at else planned
         if real.date() != planned.date():
             parts.append(f"era {planned:%d/%m}")
         if reach is not None:
             parts.append(f"alcance {reach}")
         return ", ".join(parts)
-    if status == "discarded":
-        return "descartado"
     if status == "failed":
         return "FALHOU, ver schedule.json"
     if item.get("approved") and status == "scheduled":
@@ -59,14 +70,17 @@ def label(item: dict[str, Any], reach: Any) -> str:
 
 
 def line(item: dict[str, Any], reach: Any = None) -> str:
-    start = datetime.fromisoformat(item.get("published_at") or item["at"])
+    start = datetime.fromisoformat(published_at(item) or item["at"])
     end = start + DURATION
     slug = item["path"].split("/", 1)[1]
     return f"{start:%m/%d/%Y @ %H:%M} -> {end:%m/%d/%Y @ %H:%M} |[{item['type']}] {slug} ({label(item, reach)})"
 
 
-def build(items: list[dict[str, Any]]) -> list[str]:
-    return [line(i, reach_of(i["path"])) for i in items] + [METRICS_LINE]
+def build(items: list[dict[str, Any]], today: date | None = None) -> list[str]:
+    cutoff = (today or datetime.now().astimezone().date()) - timedelta(days=KEEP_DAYS)
+    shown = [i for i in items if i.get("status") not in HIDDEN
+             and datetime.fromisoformat(published_at(i) or i["at"]).date() >= cutoff]
+    return [line(i, reach_of(i["path"])) for i in shown]
 
 
 def merge(existing: list[str], new: list[str]) -> list[str]:

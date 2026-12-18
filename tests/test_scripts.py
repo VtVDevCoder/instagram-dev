@@ -172,3 +172,14 @@ def test_soundtrack_add_fixes_silent_video(tmp_path: Path) -> None:
     out = tmp_path / "with-track.mp4"
     soundtrack.add_to_video(silent, out, seed="x")
     assert media.check_video(out).errors == []
+
+
+def test_publish_records_published_at(monkeypatch: pytest.MonkeyPatch) -> None:
+    import schedule
+
+    done = subprocess.CompletedProcess([], 0, stdout='{"id": "1", "permalink": "p"}\n', stderr="")
+    monkeypatch.setattr(schedule.subprocess, "run", lambda *a, **k: done)
+    monkeypatch.setattr(schedule, "media_args", lambda item: [])
+    outcome = schedule.publish({"path": "reel/x", "type": "reel"}, really=True)
+    assert outcome is not None and outcome["status"] == "published"
+    assert schedule.datetime.fromisoformat(outcome["published_at"]).tzinfo is not None

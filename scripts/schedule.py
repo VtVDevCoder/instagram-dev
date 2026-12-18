@@ -7,7 +7,7 @@
   python3 scripts/schedule.py reschedule [--now ISO]  # move missed or failed feed posts to the next free slot
 
 schedule.json items: {"at": ISO-8601 with offset, "type": "carousel|reel|story|image", "path": "reel/<slug>",
-                      "approved": bool, "status": "scheduled|published|failed|manual|on_hold", "media_id": str|null}
+                      "approved": bool, "status": "scheduled|published|failed|manual|posted|on_hold|discarded", "media_id": str|null}
 Only items with "approved": true are ever published; approval comes from the human "ok" on the preview.
 scripts/publish-cron.sh (cron on the owner's computer) runs `reschedule`, then `publish-due --yes`;
 Instagram's API has no native scheduling.
@@ -118,7 +118,8 @@ def publish(item: dict[str, Any], really: bool) -> dict[str, Any] | None:
     if not really:
         return None
     published: dict[str, Any] = json.loads(result.stdout.strip().splitlines()[-1])
-    return {"status": "published", "media_id": published["id"], "permalink": published.get("permalink")}
+    return {"status": "published", "media_id": published["id"], "permalink": published.get("permalink"),
+            "published_at": datetime.now().astimezone().isoformat(timespec="seconds")}
 
 
 def main() -> int:
