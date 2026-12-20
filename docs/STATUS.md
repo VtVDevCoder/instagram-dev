@@ -42,6 +42,14 @@ Quiet hours: on, 20:00–08:00 America/Sao_Paulo.
 - `report` fires DROP reel (2 misses in a row, both on reach). Booking and menu Reels repeat the same angle ("Uma X. Qualquer Y."): change the hook to the viewer's problem before 19/12, and add a share prompt.
 - Proposed to the owner: problem-first hook on the booking Reel; small paid boost (local business owners) to test whether the content sells when shown to non-followers.
 
+## Analysis: booking Reel (2026-12-20, 24 h)
+Reach 8, views 13, avg watch 7.0 s of 7.4 s (95 %), 1 like, 0 saves/shares. Reach per Reel: 129 → 12 → 82 → 26 → 8.
+Retention is no longer the problem (76 % and 95 % on the short Reels); Instagram is not distributing the account,
+not even to its 172 followers. Every format fails on reach, so this is the account, not the format.
+- Decision: menu Reel moved to 2026-12-23 12:00 (hook "Ainda anota pedido por áudio?" + share prompt) while the owner
+  checks Account Status (recommendation eligibility). If something is restricted, fix that before posting more.
+- Bug fixed: the cron records ids only in schedule.json; `insights.py pull` now backfills post.json first.
+
 ## Critique: carousel `post/2026-11-30-outcortex` (2026-12-10)
 - Same hook as the OutCortex Reel posted today ("the logo is a 3D object that opens as you scroll"): two days later the same people see the same idea.
 - 2026-12-12 is one day after the portfolio carousel; the skill asks for ≥2 days between feed posts.
