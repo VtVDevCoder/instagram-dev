@@ -19,17 +19,17 @@
     "Story right after the Reel: share it + question sticker 'Que serviço você agenda hoje?' + link sticker to /booking/?src=ig-story."
   ],
   "metrics": {
-    "reach": 8,
-    "views": 13,
+    "reach": 9,
+    "views": 14,
     "saved": 0,
     "shares": 0,
     "likes": 1,
     "comments": 0,
     "total_interactions": 1,
-    "ig_reels_avg_watch_time": 7032,
-    "ig_reels_video_view_total_time": 70325,
+    "ig_reels_avg_watch_time": 6583,
+    "ig_reels_video_view_total_time": 72413,
     "duration_s": 7.4,
     "source": "Graph API",
-    "fetched_at": "2026-12-20T15:30:09+00:00"
+    "fetched_at": "2026-12-20T20:38:54+00:00"
   }
 }

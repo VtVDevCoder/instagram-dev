@@ -48,6 +48,12 @@ Retention is no longer the problem (76 % and 95 % on the short Reels); Instagram
 not even to its 172 followers. Every format fails on reach, so this is the account, not the format.
 - Decision: menu Reel moved to 2026-12-23 12:00 (hook "Ainda anota pedido por áudio?" + share prompt) while the owner
   checks Account Status (recommendation eligibility). If something is restricted, fix that before posting more.
+- Account level (API, 2026-12-20): 28 days reach 243 (189 non-followers, 54 followers); last 7 days reach 30,
+  views 123, profile visits 13, accounts engaged 2, website taps 0; followers 170 (was 172). The account did reach
+  non-followers earlier (portfolio and OutCortex Reels); in the last week the test pool shrank with no interaction.
+- Lever with no budget: interaction in the first hour from real local business owners (owner sends the Reel to
+  5-10 of them on WhatsApp asking for an opinion) and the owner commenting on local business accounts; API cannot
+  comment on others' posts or add trending audio.
 - Bug fixed: the cron records ids only in schedule.json; `insights.py pull` now backfills post.json first.
 
 ## Critique: carousel `post/2026-11-30-outcortex` (2026-12-10)
