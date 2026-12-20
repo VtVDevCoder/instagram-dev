@@ -20,17 +20,17 @@
     "Carousel: a contact form that emails you with no server (OutCortex), 2 days later."
   ],
   "metrics": {
-    "reach": 24,
-    "views": 42,
+    "reach": 26,
+    "views": 49,
     "saved": 0,
     "shares": 0,
     "likes": 1,
     "comments": 1,
     "total_interactions": 2,
-    "ig_reels_avg_watch_time": 5629,
-    "ig_reels_video_view_total_time": 168874,
+    "ig_reels_avg_watch_time": 5549,
+    "ig_reels_video_view_total_time": 194219,
     "duration_s": 7.4,
     "source": "Graph API",
-    "fetched_at": "2026-12-18T15:27:02+00:00"
+    "fetched_at": "2026-12-20T15:30:08+00:00"
   }
 }

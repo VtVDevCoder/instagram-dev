@@ -113,10 +113,36 @@ def duration(folder: Path) -> float | None:
     return round(float(out.stdout.strip()), 1) if out.returncode == 0 and out.stdout.strip() else None
 
 
+def backfill_ids(root: Path = ROOT) -> list[str]:
+    """Copy media_id/permalink/published_at from schedule.json into post.json files that lack them.
+
+    The owner's cron publishes and records ids only in schedule.json; insights need them in post.json.
+    """
+    sched = root / "schedule.json"
+    if not sched.exists():
+        return []
+    filled = []
+    for item in json.loads(sched.read_text(encoding="utf-8")):
+        post = root / item["path"] / "post.json"
+        if not item.get("media_id") or not post.exists():
+            continue
+        d = json.loads(post.read_text(encoding="utf-8"))
+        if d.get("media_id"):
+            continue
+        for key in ("media_id", "permalink", "published_at"):
+            if item.get(key):
+                d[key] = item[key]
+        post.write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        filled.append(item["path"])
+    return filled
+
+
 def pull(root: Path = ROOT) -> int:
     import ig  # needs the network and the token; imported here so report/tests stay offline
 
     errors = 0
+    for path in backfill_ids(root):
+        print(f"ids from schedule.json -> {path}")
     for folder in FOLDERS:
         for p in sorted((root / folder).glob("*/post.json")):
             d = json.loads(p.read_text(encoding="utf-8"))

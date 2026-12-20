@@ -12,10 +12,24 @@
   "caption_file": "caption.md",
   "pinned_comment": "Teste a agenda e coloque a sua marca: vtvdevcoder.github.io/booking/ (os negócios são fictícios). Quer a sua? Me manda AGENDA na DM.",
   "dm_keyword": "AGENDA",
-  "published_at": null,
-  "media_id": null,
-  "permalink": null,
+  "published_at": "2026-12-19T12:00:45-03:00",
+  "media_id": "18659762140061099",
+  "permalink": "https://www.instagram.com/reel/DhImZTnRg8U/",
   "follow_ups": [
     "Story right after the Reel: share it + question sticker 'Que serviço você agenda hoje?' + link sticker to /booking/?src=ig-story."
-  ]
+  ],
+  "metrics": {
+    "reach": 8,
+    "views": 13,
+    "saved": 0,
+    "shares": 0,
+    "likes": 1,
+    "comments": 0,
+    "total_interactions": 1,
+    "ig_reels_avg_watch_time": 7032,
+    "ig_reels_video_view_total_time": 70325,
+    "duration_s": 7.4,
+    "source": "Graph API",
+    "fetched_at": "2026-12-20T15:30:09+00:00"
+  }
 }

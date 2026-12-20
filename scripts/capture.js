@@ -86,7 +86,10 @@ async function main() {
   const virtualClock = opts.reels.length > 0;
   if (virtualClock) await page.clock.install();
   const advance = (ms) => (virtualClock ? page.clock.runFor(Math.round(ms)) : page.waitForTimeout(ms));
-  await page.goto(opts.url, { waitUntil: 'load' });
+  // Tag our own visits so the site's analytics count them as tests (any src starting with "teste").
+  const target = new URL(opts.url);
+  if (!target.searchParams.has('src')) target.searchParams.set('src', 'teste-claude');
+  await page.goto(target.toString(), { waitUntil: 'load' });
   if (opts.hide) await page.addStyleTag({ content: `${opts.hide}{visibility:hidden!important}` });
   await advance(opts.wait);
 

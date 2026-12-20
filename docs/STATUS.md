@@ -26,6 +26,7 @@ Quiet hours: on, 20:00–08:00 America/Sao_Paulo.
 | 7 | Carousel format DROPPED (2 misses in a row) | new angle | `post/2026-11-30-outcortex` stays on_hold |
 | 8 | Bio link to `/negocios/?src=instagram` (sales page) | after the shop week | propose to owner |
 | 9 | Daily insights scheduled task `trig_01LxSrkrV9XBwn6hKjVp2qyU` cannot push (fresh session) | owner | add the repo to its sources in the routines UI, or delete it and pull insights by hand |
+| 12 | Visit counter 2.11.0 live 2026-12-18 (visitor H, person I, teste* = test, test device flag, reload dedupe); links in the portfolio's `docs/links.md` | owner | open `?src=teste-dono` once per browser (Chrome, Instagram in-app, Firefox) and check the row in the sheet has `visitor` filled; paste the deployed Code.gs (dashboard) into "Portfólio · Contador de visitas" |
 | 10 | Copy `docs/for-projects.md` block into other projects' `CLAUDE.md` | owner: which projects | — |
 | 11 | Next ideas (theme poll Story; failing-test carousel; theme/language Reel) | — | after the metrics cycle |
 
@@ -40,6 +41,14 @@ Quiet hours: on, 20:00–08:00 America/Sao_Paulo.
 - Reach is now the only bottleneck: 24, with 0 saves/shares. Followers (acquaintances) see it first, nobody interacts, so Instagram does not push it to non-followers. Reach n is too small to judge the language test.
 - `report` fires DROP reel (2 misses in a row, both on reach). Booking and menu Reels repeat the same angle ("Uma X. Qualquer Y."): change the hook to the viewer's problem before 19/12, and add a share prompt.
 - Proposed to the owner: problem-first hook on the booking Reel; small paid boost (local business owners) to test whether the content sells when shown to non-followers.
+
+## Analysis: booking Reel (2026-12-20, 24 h)
+Reach 8, views 13, avg watch 7.0 s of 7.4 s (95 %), 1 like, 0 saves/shares. Reach per Reel: 129 → 12 → 82 → 26 → 8.
+Retention is no longer the problem (76 % and 95 % on the short Reels); Instagram is not distributing the account,
+not even to its 172 followers. Every format fails on reach, so this is the account, not the format.
+- Decision: menu Reel moved to 2026-12-23 12:00 (hook "Ainda anota pedido por áudio?" + share prompt) while the owner
+  checks Account Status (recommendation eligibility). If something is restricted, fix that before posting more.
+- Bug fixed: the cron records ids only in schedule.json; `insights.py pull` now backfills post.json first.
 
 ## Critique: carousel `post/2026-11-30-outcortex` (2026-12-10)
 - Same hook as the OutCortex Reel posted today ("the logo is a 3D object that opens as you scroll"): two days later the same people see the same idea.
@@ -56,7 +65,9 @@ Quiet hours: on, 20:00–08:00 America/Sao_Paulo.
 - 2026-12-17: publishing moved to the owner's computer (`autopost.py` + cron); cloud scheduled tasks deleted. Missed posts move to the next free day, keeping 2 days between feed posts.
 - 2026-12-17: booking and menu Reels approved for 19/12 and 21/12 12:00, with countdown teaser stories the evening before.
 - 2026-12-17: owner confirmed the private clone pushes without a password (`GIT_TERMINAL_PROMPT=0 git push --dry-run` passed).
-- 2026-12-18: no paid boost for now (no budget); 0 keyword DMs from the shop Reel. Booking Reel hook changed to "Ainda marca horário por áudio?" + share prompt in caption, on branch `feature/booking-problem-hook`, waiting for the owner's ok (until then the cron would post the old video).
+- 2026-12-18: no paid boost for now (no budget); 0 keyword DMs from the shop Reel. Booking Reel hook changed to "Ainda marca horário por áudio?" + share prompt in caption; merged to main (PR #4), Pages serves the new file, dry-run ok; cron posts it 2026-12-19 12:00.
+- 2026-12-18: the owner delegated Instagram decisions to Claude ("you decide whether to create, publish, change the date; I don't post like you"). Claude now approves and schedules pieces itself and informs the owner; this replaces the "explicit ok" rule. Stories are still posted by the owner by hand.
+- 2026-12-18: site visits from the shop Reel: ~4-5 visits, 0 went deeper, 0 contact clicks (`docs/site-traffic.md`).
 - 2026-12-17: bio keeps a single link (shop); GitHub removed.
 - 2026-12-18: calcurse view cleaned (`scripts/calcurse_sync.py`): hides `on_hold` and `discarded` items and items older than 14 days;
   `status: published|posted` counts as posted, time taken from `post.json` when schedule.json lacks it; daily `[metrics]` line removed
