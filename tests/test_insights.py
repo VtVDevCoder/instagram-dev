@@ -53,3 +53,23 @@ def test_report_exit_code(tmp_path: Path) -> None:
     assert insights.report(tmp_path) == 1
     (folder / "post.json").write_text(json.dumps({"type": "reel", "published_at": "2026-12-10T12:00:00-03:00", "metrics": GOOD_REEL}))
     assert insights.report(tmp_path) == 0
+
+
+def test_backfill_ids_copies_cron_ids_into_post_json(tmp_path):
+    import json as _json
+
+    from insights import backfill_ids
+    (tmp_path / "reel" / "a").mkdir(parents=True)
+    (tmp_path / "reel" / "b").mkdir(parents=True)
+    (tmp_path / "reel" / "a" / "post.json").write_text('{"type": "reel"}')
+    (tmp_path / "reel" / "b" / "post.json").write_text('{"type": "reel"}')
+    (tmp_path / "schedule.json").write_text(_json.dumps([
+        {"path": "reel/a", "media_id": "1", "permalink": "u", "published_at": "2026-12-19T12:00:45-03:00"},
+        {"path": "reel/b", "media_id": None},
+    ]))
+    assert backfill_ids(tmp_path) == ["reel/a"]
+    a = _json.loads((tmp_path / "reel" / "a" / "post.json").read_text())
+    assert a["media_id"] == "1" and a["published_at"].startswith("2026-12-19")
+    # negative control: an item without media_id is left alone, and a second run changes nothing
+    assert "media_id" not in _json.loads((tmp_path / "reel" / "b" / "post.json").read_text())
+    assert backfill_ids(tmp_path) == []

@@ -19,10 +19,10 @@
     "likes": 0,
     "comments": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 3303,
-    "ig_reels_video_view_total_time": 313833,
+    "ig_reels_avg_watch_time": 3364,
+    "ig_reels_video_view_total_time": 326325,
     "duration_s": 18.4,
     "source": "Graph API",
-    "fetched_at": "2026-12-18T15:27:01+00:00"
+    "fetched_at": "2026-12-20T15:30:07+00:00"
   }
 }
