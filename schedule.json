@@ -15,7 +15,7 @@
   {"at": "2026-12-19T12:00:00-03:00", "type": "carousel", "path": "post/2026-11-30-outcortex", "approved": false, "status": "on_hold", "media_id": null, "note": "Dropped carousel angle (2 misses); needs a new angle before it gets a date."},
   {"at": "2026-12-19T12:00:00-03:00", "type": "reel", "path": "reel/2026-12-18-booking", "approved": true, "status": "published", "media_id": "18659762140061099", "permalink": "https://www.instagram.com/reel/DhImZTnRg8U/", "published_at": "2026-12-19T12:00:45-03:00"},
   {"at": "2026-12-19T12:15:00-03:00", "type": "story", "path": "story/2026-12-18-booking", "approved": true, "status": "manual", "media_id": null},
-  {"at": "2026-12-20T18:30:00-03:00", "type": "story", "path": "story/2026-12-18-menu-teaser", "approved": true, "status": "manual", "media_id": null},
-  {"at": "2026-12-21T12:00:00-03:00", "type": "reel", "path": "reel/2026-12-18-menu", "approved": true, "status": "scheduled", "media_id": null},
-  {"at": "2026-12-21T12:15:00-03:00", "type": "story", "path": "story/2026-12-18-menu", "approved": true, "status": "manual", "media_id": null}
+  {"at": "2026-12-22T18:30:00-03:00", "type": "story", "path": "story/2026-12-18-menu-teaser", "approved": true, "status": "manual", "media_id": null},
+  {"at": "2026-12-23T12:00:00-03:00", "type": "reel", "path": "reel/2026-12-18-menu", "approved": true, "status": "scheduled", "media_id": null},
+  {"at": "2026-12-23T12:15:00-03:00", "type": "story", "path": "story/2026-12-18-menu", "approved": true, "status": "manual", "media_id": null}
 ]
